@@ -5,7 +5,7 @@ import { packageImages, priceLabel, type HolidayPackage } from "@/data/packages"
 import { destImages, type Destination } from "@/data/destinations";
 import { gbp } from "@/data/packages";
 
-export function SmartImg({ src, alt, className = "", eager = false }: { src?: string; alt: string; className?: string; eager?: boolean }) {
+export function SmartImg({ src, alt, className = "", eager = false }: { src?: string | undefined; alt: string; className?: string; eager?: boolean }) {
   if (!src) return <div className={`bg-sand ${className}`} aria-hidden />;
   return <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className={`bg-sand object-cover ${className}`} />;
 }

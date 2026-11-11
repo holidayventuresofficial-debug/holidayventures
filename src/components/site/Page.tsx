@@ -20,7 +20,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-export function PageHero({ title, intro, image, imageAlt, crumbs, eyebrow, children }: { title: string; intro: string; image?: string; imageAlt?: string; crumbs: Crumb[]; eyebrow?: string; children?: ReactNode }) {
+export function PageHero({ title, intro, image, imageAlt, crumbs, eyebrow, children }: { title: string; intro: string; image?: string | undefined; imageAlt?: string | undefined; crumbs: Crumb[]; eyebrow?: string; children?: ReactNode }) {
   return (
     <header className="relative isolate overflow-hidden bg-forest-deep pb-20 pt-40 text-cream md:pt-48">
       {image && <SmartImg src={image} alt={imageAlt ?? title} eager className="absolute inset-0 -z-10 h-full w-full opacity-55" />}

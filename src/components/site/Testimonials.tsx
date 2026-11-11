@@ -11,7 +11,7 @@ const samples = [
 export function Testimonials() {
   const [i, setI] = useState(0);
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % samples.length), 8000); return () => clearInterval(t); }, []);
-  const s = samples[i];
+  const s = samples[i]!;
   return (
     <section className="bg-sand/50 py-24" aria-labelledby="t-h">
       <div className="container-x max-w-3xl text-center">
