@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnquireRouteImport } from './routes/enquire'
+import { Route as SpecialOffersRouteImport } from './routes/special-offers'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as HolidayPackageSlugRouteImport } from './routes/holiday-package.$slug'
 import { Route as HolidayTypesIndexRouteImport } from './routes/holiday-types.index'
 import { Route as HolidayTypesSlugRouteImport } from './routes/holiday-types.$slug'
 import { Route as DestinationsSlugSubRouteImport } from './routes/destinations.$slug_.$sub'
@@ -19,6 +22,16 @@ import { Route as DestinationsSlugSubRouteImport } from './routes/destinations.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnquireRoute = EnquireRouteImport.update({
+  id: '/enquire',
+  path: '/enquire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpecialOffersRoute = SpecialOffersRouteImport.update({
+  id: '/special-offers',
+  path: '/special-offers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
@@ -29,6 +42,11 @@ const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
 const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   id: '/destinations/$slug',
   path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HolidayPackageSlugRoute = HolidayPackageSlugRouteImport.update({
+  id: '/holiday-package/$slug',
+  path: '/holiday-package/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HolidayTypesIndexRoute = HolidayTypesIndexRouteImport.update({
@@ -49,7 +67,10 @@ const DestinationsSlugSubRoute = DestinationsSlugSubRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enquire': typeof EnquireRoute
+  '/special-offers': typeof SpecialOffersRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/holiday-types/': typeof HolidayTypesIndexRoute
@@ -57,7 +78,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/enquire': typeof EnquireRoute
+  '/special-offers': typeof SpecialOffersRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations': typeof DestinationsIndexRoute
   '/holiday-types': typeof HolidayTypesIndexRoute
@@ -66,7 +90,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enquire': typeof EnquireRoute
+  '/special-offers': typeof SpecialOffersRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/holiday-types/': typeof HolidayTypesIndexRoute
@@ -76,7 +103,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/enquire'
+    | '/special-offers'
     | '/destinations/$slug'
+    | '/holiday-package/$slug'
     | '/holiday-types/$slug'
     | '/destinations/'
     | '/holiday-types/'
@@ -84,7 +114,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/enquire'
+    | '/special-offers'
     | '/destinations/$slug'
+    | '/holiday-package/$slug'
     | '/holiday-types/$slug'
     | '/destinations'
     | '/holiday-types'
@@ -92,7 +125,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/enquire'
+    | '/special-offers'
     | '/destinations/$slug'
+    | '/holiday-package/$slug'
     | '/holiday-types/$slug'
     | '/destinations/'
     | '/holiday-types/'
@@ -101,7 +137,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnquireRoute: typeof EnquireRoute
+  SpecialOffersRoute: typeof SpecialOffersRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
+  HolidayPackageSlugRoute: typeof HolidayPackageSlugRoute
   HolidayTypesSlugRoute: typeof HolidayTypesSlugRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   HolidayTypesIndexRoute: typeof HolidayTypesIndexRoute
@@ -117,6 +156,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/enquire': {
+      id: '/enquire'
+      path: '/enquire'
+      fullPath: '/enquire'
+      preLoaderRoute: typeof EnquireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/special-offers': {
+      id: '/special-offers'
+      path: '/special-offers'
+      fullPath: '/special-offers'
+      preLoaderRoute: typeof SpecialOffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/': {
       id: '/destinations/'
       path: '/destinations'
@@ -129,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/destinations/$slug'
       fullPath: '/destinations/$slug'
       preLoaderRoute: typeof DestinationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/holiday-package/$slug': {
+      id: '/holiday-package/$slug'
+      path: '/holiday-package/$slug'
+      fullPath: '/holiday-package/$slug'
+      preLoaderRoute: typeof HolidayPackageSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/holiday-types/': {
@@ -157,7 +217,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnquireRoute: EnquireRoute,
+  SpecialOffersRoute: SpecialOffersRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
+  HolidayPackageSlugRoute: HolidayPackageSlugRoute,
   HolidayTypesSlugRoute: HolidayTypesSlugRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   HolidayTypesIndexRoute: HolidayTypesIndexRoute,
