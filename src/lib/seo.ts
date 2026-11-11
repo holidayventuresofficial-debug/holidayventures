@@ -3,7 +3,7 @@ import type { FaqItem } from "@/components/site/Faq";
 
 type Crumb = { name: string; path: string };
 
-export function pageMeta(opts: { title: string; description: string; path: string; image?: string; type?: string }) {
+export function pageMeta(opts: { title: string; description: string; path: string; image?: string | undefined; type?: string }) {
   const url = `${site.url}${opts.path}`;
   const meta: Array<Record<string, string>> = [
     { title: opts.title },

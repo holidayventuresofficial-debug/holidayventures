@@ -18,7 +18,7 @@ const atmosphereShader = {
 };
 
 function Earth() {
-  const [map, bump] = useLoader(THREE.TextureLoader, ["/textures/earth.jpg", "/textures/earth-topo.png"]);
+  const [map, bump] = useLoader(THREE.TextureLoader, ["/textures/earth.jpg", "/textures/earth-topo.png"]) as [THREE.Texture, THREE.Texture];
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 8;
   return (

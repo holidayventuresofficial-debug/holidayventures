@@ -40,7 +40,7 @@ export function EnquiryForm({ defaultDestination = "", packageTitle }: { default
         const r = enquirySchema.safeParse(data);
         if (!r.success) { setErrors(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message]))); return; }
         setErrors({});
-        setDone(r.data.name.split(" ")[0]);
+        setDone(r.data.name.split(" ")[0] ?? r.data.name);
       }}
     >
       {packageTitle && <input type="hidden" name="package" value={packageTitle} />}

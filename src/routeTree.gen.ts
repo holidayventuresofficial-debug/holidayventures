@@ -10,8 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EnquireRouteImport } from './routes/enquire'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as OnlineSafetyRouteImport } from './routes/online-safety'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SpecialOffersRouteImport } from './routes/special-offers'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as HolidayPackageSlugRouteImport } from './routes/holiday-package.$slug'
@@ -24,14 +32,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnquireRoute = EnquireRouteImport.update({
   id: '/enquire',
   path: '/enquire',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnlineSafetyRoute = OnlineSafetyRouteImport.update({
+  id: '/online-safety',
+  path: '/online-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpecialOffersRoute = SpecialOffersRouteImport.update({
   id: '/special-offers',
   path: '/special-offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
@@ -67,8 +115,16 @@ const DestinationsSlugSubRoute = DestinationsSlugSubRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
+  '/faqs': typeof FaqsRoute
+  '/online-safety': typeof OnlineSafetyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
+  '/terms': typeof TermsRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -78,8 +134,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
+  '/faqs': typeof FaqsRoute
+  '/online-safety': typeof OnlineSafetyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
+  '/terms': typeof TermsRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -90,8 +154,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
+  '/faqs': typeof FaqsRoute
+  '/online-safety': typeof OnlineSafetyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
+  '/terms': typeof TermsRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -103,8 +175,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/disclaimer'
     | '/enquire'
+    | '/faqs'
+    | '/online-safety'
+    | '/privacy-policy'
     | '/special-offers'
+    | '/terms'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -114,8 +194,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/disclaimer'
     | '/enquire'
+    | '/faqs'
+    | '/online-safety'
+    | '/privacy-policy'
     | '/special-offers'
+    | '/terms'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -125,8 +213,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/disclaimer'
     | '/enquire'
+    | '/faqs'
+    | '/online-safety'
+    | '/privacy-policy'
     | '/special-offers'
+    | '/terms'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -137,8 +233,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
+  ContactRoute: typeof ContactRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   EnquireRoute: typeof EnquireRoute
+  FaqsRoute: typeof FaqsRoute
+  OnlineSafetyRoute: typeof OnlineSafetyRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SpecialOffersRoute: typeof SpecialOffersRoute
+  TermsRoute: typeof TermsRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   HolidayPackageSlugRoute: typeof HolidayPackageSlugRoute
   HolidayTypesSlugRoute: typeof HolidayTypesSlugRoute
@@ -156,6 +260,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/enquire': {
       id: '/enquire'
       path: '/enquire'
@@ -163,11 +295,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnquireRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/online-safety': {
+      id: '/online-safety'
+      path: '/online-safety'
+      fullPath: '/online-safety'
+      preLoaderRoute: typeof OnlineSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/special-offers': {
       id: '/special-offers'
       path: '/special-offers'
       fullPath: '/special-offers'
       preLoaderRoute: typeof SpecialOffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations/': {
@@ -217,8 +377,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
+  ContactRoute: ContactRoute,
+  DisclaimerRoute: DisclaimerRoute,
   EnquireRoute: EnquireRoute,
+  FaqsRoute: FaqsRoute,
+  OnlineSafetyRoute: OnlineSafetyRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   SpecialOffersRoute: SpecialOffersRoute,
+  TermsRoute: TermsRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   HolidayPackageSlugRoute: HolidayPackageSlugRoute,
   HolidayTypesSlugRoute: HolidayTypesSlugRoute,
