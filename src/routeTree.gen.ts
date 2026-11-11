@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as HolidayTypesIndexRouteImport } from './routes/holiday-types.index'
+import { Route as HolidayTypesSlugRouteImport } from './routes/holiday-types.$slug'
 import { Route as DestinationsSlugSubRouteImport } from './routes/destinations.$slug_.$sub'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +31,16 @@ const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   path: '/destinations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HolidayTypesIndexRoute = HolidayTypesIndexRouteImport.update({
+  id: '/holiday-types/',
+  path: '/holiday-types/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HolidayTypesSlugRoute = HolidayTypesSlugRouteImport.update({
+  id: '/holiday-types/$slug',
+  path: '/holiday-types/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DestinationsSlugSubRoute = DestinationsSlugSubRouteImport.update({
   id: '/destinations/$slug_/$sub',
   path: '/destinations/$slug/$sub',
@@ -38,40 +50,61 @@ const DestinationsSlugSubRoute = DestinationsSlugSubRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/holiday-types/': typeof HolidayTypesIndexRoute
   '/destinations/$slug/$sub': typeof DestinationsSlugSubRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/holiday-types': typeof HolidayTypesIndexRoute
   '/destinations/$slug/$sub': typeof DestinationsSlugSubRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/holiday-types/$slug': typeof HolidayTypesSlugRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/holiday-types/': typeof HolidayTypesIndexRoute
   '/destinations/$slug_/$sub': typeof DestinationsSlugSubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/destinations/$slug' | '/destinations/' | '/destinations/$slug/$sub'
+    | '/'
+    | '/destinations/$slug'
+    | '/holiday-types/$slug'
+    | '/destinations/'
+    | '/holiday-types/'
+    | '/destinations/$slug/$sub'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/destinations/$slug' | '/destinations' | '/destinations/$slug/$sub'
+  to:
+    | '/'
+    | '/destinations/$slug'
+    | '/holiday-types/$slug'
+    | '/destinations'
+    | '/holiday-types'
+    | '/destinations/$slug/$sub'
   id:
     | '__root__'
     | '/'
     | '/destinations/$slug'
+    | '/holiday-types/$slug'
     | '/destinations/'
+    | '/holiday-types/'
     | '/destinations/$slug_/$sub'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
+  HolidayTypesSlugRoute: typeof HolidayTypesSlugRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
+  HolidayTypesIndexRoute: typeof HolidayTypesIndexRoute
   DestinationsSlugSubRoute: typeof DestinationsSlugSubRoute
 }
 
@@ -98,6 +131,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/holiday-types/': {
+      id: '/holiday-types/'
+      path: '/holiday-types'
+      fullPath: '/holiday-types/'
+      preLoaderRoute: typeof HolidayTypesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/holiday-types/$slug': {
+      id: '/holiday-types/$slug'
+      path: '/holiday-types/$slug'
+      fullPath: '/holiday-types/$slug'
+      preLoaderRoute: typeof HolidayTypesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/$slug_/$sub': {
       id: '/destinations/$slug_/$sub'
       path: '/destinations/$slug/$sub'
@@ -111,7 +158,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
+  HolidayTypesSlugRoute: HolidayTypesSlugRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
+  HolidayTypesIndexRoute: HolidayTypesIndexRoute,
   DestinationsSlugSubRoute: DestinationsSlugSubRoute,
 }
 export const routeTree = rootRouteImport
