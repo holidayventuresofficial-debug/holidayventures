@@ -52,11 +52,11 @@ function Pin({ d, onSelect, active }: { d: Destination; onSelect: (d: Destinatio
   return (
     <group position={pos}>
       <mesh ref={glow} onClick={(e) => { e.stopPropagation(); onSelect(d); }}>
-        <sphereGeometry args={[0.028, 16, 16]} />
+        <sphereGeometry args={[0.016, 16, 16]} />
         <meshBasicMaterial color={active ? "#ffb27a" : "#E8541E"} toneMapped={false} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.055, 16, 16]} />
+        <sphereGeometry args={[0.034, 16, 16]} />
         <meshBasicMaterial color="#E8541E" transparent opacity={0.22} toneMapped={false} depthWrite={false} />
       </mesh>
       <Html center distanceFactor={7} zIndexRange={[20, 0]} style={{ transform: "translateY(-16px)" }}>
@@ -65,7 +65,7 @@ function Pin({ d, onSelect, active }: { d: Destination; onSelect: (d: Destinatio
             type="button"
             onMouseEnter={() => onSelect(d)}
             onClick={() => onSelect(d)}
-            className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium shadow-soft transition-colors duration-300 ${active ? "bg-accent text-accent-foreground" : "glass-dark text-cream hover:bg-accent"}`}
+            className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[7px] font-medium shadow-soft transition-colors duration-300 ${active ? "bg-accent text-accent-foreground" : "glass-dark text-cream hover:bg-accent"}`}
           >
             {d.name}
           </button>
