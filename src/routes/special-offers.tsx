@@ -25,15 +25,19 @@ const faqs: FaqItem[] = [
 ];
 
 export const Route = createFileRoute("/special-offers")({
-  validateSearch: (s) => schema.parse({ ...s, maxPrice: s.maxPrice != null ? Number(s.maxPrice) : undefined }),
+  validateSearch: (s) => schema.parse({ ...s, maxPrice: s["maxPrice"] != null ? Number(s["maxPrice"]) : undefined }),
   head: () => ({ ...pageMeta({ title: "Holiday Deals & Special Offers | Holiday Ventures", description: "Current holiday deals from the UK with flights and transfers. Filter by destination, holiday type, nights and price.", path: "/special-offers", image: packageImages("maldives-long-stay-couple")[0]?.url }), scripts: [ldScript(breadcrumbLd(crumbs)), ldScript(faqLd(faqs))] }),
   component: Page,
 });
 
+type OfferFilterPatch = {
+  [K in keyof OfferFilters]?: OfferFilters[K] | undefined;
+};
+
 function Page() {
   const f = Route.useSearch() as OfferFilters;
   const nav = useNavigate({ from: "/special-offers" });
-  const set = (patch: Partial<OfferFilters>) => nav({ search: (prev) => ({ ...prev, ...patch }), replace: true });
+  const set = (patch: OfferFilterPatch) => nav({ search: (prev) => ({ ...prev, ...patch }), replace: true });
   const list = filterPackages(packages, f);
   const sel = "h-11 rounded-full border border-input bg-card px-4 text-sm text-primary outline-none focus:border-accent";
   return (
