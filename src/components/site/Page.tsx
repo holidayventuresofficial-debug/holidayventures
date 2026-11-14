@@ -23,16 +23,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 export function PageHero({ title, intro, image, imageAlt, crumbs, eyebrow, children }: { title: string; intro: string; image?: string | undefined; imageAlt?: string | undefined; crumbs: Crumb[]; eyebrow?: string; children?: ReactNode }) {
   return (
     <header className="relative isolate overflow-hidden bg-forest-deep pb-20 pt-40 text-cream md:pt-48">
-      {image && <SmartImg src={image} alt={imageAlt ?? title} eager className="absolute inset-0 -z-20 h-full w-full" />}
-      {image && <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-fade" />}
-      <div className={image ? "sky-copy" : ""}>
+      {image && <SmartImg src={image} alt={imageAlt ?? title} eager className="absolute inset-0 -z-10 h-full w-full opacity-55" />}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep via-forest-deep/50 to-forest-deep/20" />
       <div className="container-x animate-fade-up">
         <Breadcrumbs items={crumbs} />
         {eyebrow && <p className="eyebrow mt-6 text-glow">{eyebrow}</p>}
         <h1 className="mt-3 max-w-3xl text-4xl leading-tight md:text-6xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/85">{intro}</p>
         {children}
-      </div>
       </div>
     </header>
   );
