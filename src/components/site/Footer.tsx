@@ -35,13 +35,7 @@ export function Footer() {
       </div>
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col gap-6 py-8 text-xs md:flex-row md:items-center">
-          <div className="flex shrink-0 flex-col gap-4 text-cream">
-            <div className="flex gap-5"><AtolMark /><IataMark /></div>
-            <div className="rounded-xl border border-cream/20 px-4 py-3 text-xs" data-trustpilot-trustbox-placeholder>
-              <strong className="block text-cream">Trustpilot</strong>
-              <span className="mt-1 block text-cream/60">TrustBox placeholder — replace with the official embed when the profile is live.</span>
-            </div>
-          </div>
+          <div className="flex shrink-0 gap-5 text-cream"><AtolMark /><IataMark /></div>
           <p className="leading-relaxed text-cream/60">
             Many of the flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. But ATOL protection does not apply to all holiday and travel services listed on this website. Please ask us to confirm what protection may apply to your booking. If you do not receive an ATOL Certificate then the booking will not be ATOL protected. If you do receive an ATOL Certificate but all the parts of your trip are not listed on it, those parts will not be ATOL protected. Please see our booking conditions for information, or for more information about financial protection and the ATOL Certificate go to: www.caa.co.uk. ATOL number: {site.atolNumber}.
           </p>
