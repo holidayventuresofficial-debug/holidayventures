@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, Phone, MessageCircle, X, ChevronDown } from "lucide-react";
+import { Menu, MessageCircle, X, ChevronDown } from "lucide-react";
 import { Logo } from "./Logo";
-import { AtolMark, IataMark } from "./TrustBadges";
 import { Button } from "@/components/ui/button";
 import { destinations } from "@/data/destinations";
 import { holidayTypes } from "@/data/holidayTypes";
@@ -24,15 +23,6 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)}>
-      <div className="hidden bg-forest-deep text-cream/85 md:block">
-        <div className="container-x flex h-9 items-center justify-between text-xs">
-          <div className="flex items-center gap-5">
-            <AtolMark /> <IataMark />
-            <span className="opacity-80">Secure payments · 24/7 support</span>
-          </div>
-          <a href={`tel:${site.phoneIntl}`} className="flex items-center gap-1.5 hover:text-cream"><Phone className="h-3.5 w-3.5" /> {site.phone}</a>
-        </div>
-      </div>
       <div className={`transition-all duration-700 ${scrolled || open ? "bg-cream/95 shadow-soft backdrop-blur-xl" : "bg-transparent"}`}>
         <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
           <Link to="/" onClick={close} aria-label="Holiday Ventures home"><Logo light={!scrolled && !open} /></Link>
