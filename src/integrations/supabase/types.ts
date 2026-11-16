@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          consent: boolean
+          created_at: string
+          destination: string | null
+          email: string
+          full_name: string
+          id: string
+          message: string
+          package_title: string | null
+          phone: string | null
+          source: string
+          travel_date: string | null
+          travellers: number | null
+        }
+        Insert: {
+          consent?: boolean
+          created_at?: string
+          destination?: string | null
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          package_title?: string | null
+          phone?: string | null
+          source?: string
+          travel_date?: string | null
+          travellers?: number | null
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          destination?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          package_title?: string | null
+          phone?: string | null
+          source?: string
+          travel_date?: string | null
+          travellers?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
