@@ -20,7 +20,7 @@ import { Route as OnlineSafetyRouteImport } from './routes/online-safety'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SpecialOffersRouteImport } from './routes/special-offers'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as HolidayPackageSlugRouteImport } from './routes/holiday-package.$slug'
@@ -83,9 +83,9 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
-  id: '/terms-and-conditions',
-  path: '/terms-and-conditions',
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
@@ -131,7 +131,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -151,7 +151,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -172,7 +172,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
@@ -194,7 +194,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -214,7 +214,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -234,7 +234,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
@@ -255,7 +255,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SpecialOffersRoute: typeof SpecialOffersRoute
   TermsRoute: typeof TermsRoute
-  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  ApiChatRoute: typeof ApiChatRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   HolidayPackageSlugRoute: typeof HolidayPackageSlugRoute
   HolidayTypesSlugRoute: typeof HolidayTypesSlugRoute
@@ -343,11 +343,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms-and-conditions': {
-      id: '/terms-and-conditions'
-      path: '/terms-and-conditions'
-      fullPath: '/terms-and-conditions'
-      preLoaderRoute: typeof TermsAndConditionsRouteImport
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations/': {
@@ -407,7 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SpecialOffersRoute: SpecialOffersRoute,
   TermsRoute: TermsRoute,
-  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  ApiChatRoute: ApiChatRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   HolidayPackageSlugRoute: HolidayPackageSlugRoute,
   HolidayTypesSlugRoute: HolidayTypesSlugRoute,

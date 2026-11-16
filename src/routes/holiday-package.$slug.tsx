@@ -10,7 +10,6 @@ import { PackageCard, SmartImg } from "@/components/site/Cards";
 import { Faq } from "@/components/site/Faq";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PanoViewer } from "@/components/pano/PanoViewer";
-import { AtolMark, IataMark } from "@/components/site/TrustBadges";
 import { Button } from "@/components/ui/button";
 import { site, whatsappUrl } from "@/data/site";
 import { breadcrumbLd, faqLd, ldScript, pageMeta } from "@/lib/seo";
@@ -45,13 +44,12 @@ function Page() {
           <p className="eyebrow mt-6 text-glow">{p.location}</p>
           <h1 className="mt-2 max-w-4xl text-4xl md:text-6xl">{p.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-cream/85">{p.summary} {p.nights} nights, {priceLabel(p).toLowerCase()}, with {p.inclusions.slice(0, 3).join(", ").toLowerCase()}.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-5 text-cream"><AtolMark /><IataMark /></div>
         </div>
       </header>
       <section className="container-x -mt-2 pt-10" aria-label="Photo gallery">
         <div className="overflow-hidden rounded-3xl shadow-lift"><SmartImg src={imgs[active]?.url} alt={imgs[active]?.title ?? p.title} eager className="aspect-[16/8] w-full" /></div>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {imgs.map((im, i) => <li key={im.url}><button onClick={() => setActive(i)} aria-label={`Show photo: ${im.title}`} className={`block overflow-hidden rounded-xl ring-2 transition ${i === active ? "ring-accent" : "ring-transparent opacity-75 hover:opacity-100"}`}><SmartImg src={im.url} alt={im.title} className="aspect-[4/3] w-full" /></button></li>)}
+          {imgs.map((im, i) => <li key={im.url}><button onClick={() => setActive(i)} aria-label={`Show photo: ${im.title}`} className={`block overflow-hidden rounded-xl ring-2 transition ${i === active ? "ring-accent" : "ring-transparent"}`}><SmartImg src={im.url} alt={im.title} className="aspect-[4/3] w-full" /></button></li>)}
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">Photos: Wikimedia Commons (free licences). {imgs[active]?.title}</p>
       </section>

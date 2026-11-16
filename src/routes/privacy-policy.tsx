@@ -1,42 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, Section } from "@/components/site/Page";
-import { site } from "@/data/site";
+import { PageHero, CtaBand } from "@/components/site/Page";
 import { pageMeta } from "@/lib/seo";
 
-const sections = [
-  ["who-we-are", "Who we are"], ["information", "Information we collect"], ["how-we-use", "How we use your information"], ["legal-bases", "Legal bases"], ["sharing", "Sharing your information"], ["transfers", "International transfers"], ["cookies", "Cookies and tracking"], ["marketing", "Marketing and consent"], ["retention", "Data retention"], ["security", "Data security"], ["rights", "Your rights"], ["children", "Children's privacy"], ["links", "Third-party links"], ["complain", "How to complain"], ["changes", "Changes to this policy"], ["contact", "Contact"],
-] as const;
-
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => pageMeta({ title: "Privacy Policy | Holiday Ventures", description: "How Holiday Ventures collects, uses, protects and retains personal data under UK GDPR and the Data Protection Act 2018.", path: "/privacy-policy" }),
-  component: Page,
-});
-
-function Page() {
-  return (
+  head: () => pageMeta({ title: 'Privacy Policy | Holiday Ventures', description: 'How Holiday Ventures collects, uses and protects your personal data.', path: "/privacy-policy" }),
+  component: () => (
     <>
-      <PageHero crumbs={[{ name: "Home", path: "/" }, { name: "Privacy policy", path: "/privacy-policy" }]} eyebrow="Privacy" title="Privacy Policy" intro="This policy explains how Holiday Ventures handles personal information when you use our website, contact us or book travel with us. Last updated: November 2026." />
-      <div className="container-x grid gap-10 py-16 lg:grid-cols-[280px_1fr]">
-        <aside className="h-fit rounded-3xl bg-card p-6 shadow-soft lg:sticky lg:top-28"><p className="eyebrow">Contents</p><ol className="mt-4 space-y-2 text-sm">{sections.map(([id, label], i) => <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-accent">{i + 1}. {label}</a></li>)}</ol></aside>
-        <article>
-          <Section id="who-we-are" title="1. Who we are"><p>Holiday Ventures is the data controller for personal information collected through this website and our travel enquiries. Our office is Office 2, 58 Coldharbour Lane, Hayes, England, UB3 3ES. You can contact us at {site.email} or {site.phone}.</p></Section>
-          <Section id="information" title="2. Information we collect"><p>We collect information you give us, such as your name, email address, telephone number, destination, travel dates, party size, budget, message and privacy consent. If you book, we may also need passport details, date of birth, accessibility or dietary requirements and other information required by travel suppliers.</p><p>We also receive technical information about website visits, including pages viewed, approximate country, browser, operating system, device type, visit duration, page speed, errors and how visitors arrived at the site.</p></Section>
-          <Section id="how-we-use" title="3. How we use your information"><p>We use your information to respond to enquiries, prepare quotes, make and manage bookings, arrange flights and accommodation, provide customer support, meet legal and accounting obligations, keep our website secure and improve our services.</p></Section>
-          <Section id="legal-bases" title="4. Legal bases for processing"><p>Under UK GDPR, we rely on consent when you submit an enquiry or ask for marketing, contract when we prepare or manage a booking, legal obligation for records and regulatory requirements, and legitimate interests for customer service, security, fraud prevention and website improvement. We balance those interests against your rights.</p></Section>
-          <Section id="sharing" title="5. Sharing with suppliers and providers"><p>Where needed, we share relevant booking information with airlines, hotels, transfer companies, tour operators, insurers, payment providers and other travel suppliers. We also use trusted service providers for website hosting, secure form storage, email delivery and analytics. Providers may process information only for the service they provide to us.</p></Section>
-          <Section id="transfers" title="6. International transfers"><p>Travel suppliers may be outside the UK, and some technology providers may process data in other countries. Where personal data is transferred internationally, we use appropriate safeguards such as UK adequacy regulations, the UK International Data Transfer Agreement or standard contractual clauses where required.</p></Section>
-          <Section id="cookies" title="7. Cookies and tracking"><p>Lovable's visitor analytics uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify you. Lovable collects this data for us. <a href="https://lovable.dev/privacy">Lovable's privacy policy</a> explains how it handles it.</p><p>Page visits, time on page, page speed and errors are recorded for every visitor, without cookies and without identifying anyone. Clicks are also recorded on this site unless your browser sends Global Privacy Control. The information includes pages visited, where visitors came from, country, browser, operating system, device type, visit duration, page speed and errors. Detailed data is kept for 90 days and daily summaries for a year.</p><p>Google Fonts and the embedded Google Map on our Contact page are provided by Google. When those services load, Google may receive technical information such as your IP address and browser details according to its own privacy policy.</p></Section>
-          <Section id="marketing" title="8. Marketing and consent"><p>We send marketing only where you have asked to receive it or where the law allows us to contact an existing customer about similar services. You can opt out at any time by using the unsubscribe option in a message or contacting us.</p></Section>
-          <Section id="retention" title="9. Data retention"><p>We keep enquiry information for as long as needed to respond and manage our relationship with you. Booking, invoice and accounting records are kept for the periods required by tax, travel and company law. When information is no longer needed, we delete or anonymise it securely.</p></Section>
-          <Section id="security" title="10. Data security"><p>We use appropriate technical and organisational measures, including access controls and secure cloud storage, to protect personal information. No website or transmission method is completely secure, so we encourage you to contact us by telephone if you are concerned about sending sensitive information online.</p></Section>
-          <Section id="rights" title="11. Your rights"><p>You can ask to access, correct or erase your personal data, restrict or object to processing, request portability, or withdraw consent where processing is based on consent. We may need to verify your identity and some legal or booking records cannot be deleted immediately. Contact us using the details below to exercise your rights.</p></Section>
-          <Section id="children" title="12. Children's privacy"><p>Our website and enquiry form are intended for adults arranging travel. We do not knowingly collect children's personal information through the website without a parent or guardian. Booking information about children is provided by the adult making the booking where required for travel.</p></Section>
-          <Section id="links" title="13. Third-party links"><p>Our website may link to third-party websites, including travel advice, suppliers and social platforms. We are not responsible for their privacy practices, so please read their policies before providing information.</p></Section>
-          <Section id="complain" title="14. How to complain"><p>Please contact us first so we can try to resolve your concern. You also have the right to complain to the Information Commissioner's Office (ICO), the UK regulator for data protection, through ico.org.uk or its helpline.</p></Section>
-          <Section id="changes" title="15. Changes to this policy"><p>We may update this policy to reflect changes in our services, technology or legal requirements. The latest version will always be published on this page with its update date.</p></Section>
-          <Section id="contact" title="16. Contact"><p>For privacy questions or requests, email {site.email}, call {site.phone}, or write to Holiday Ventures, Office 2, 58 Coldharbour Lane, Hayes, England, UB3 3ES.</p></Section>
-        </article>
-      </div>
+      <PageHero crumbs={[{ name: "Home", path: "/" }, { name: 'Privacy policy', path: "/privacy-policy" }]} title={'Privacy policy'} intro={'[Privacy policy text TBC by the client.]'} />
+      <CtaBand />
     </>
-  );
-}
+  ),
+});
