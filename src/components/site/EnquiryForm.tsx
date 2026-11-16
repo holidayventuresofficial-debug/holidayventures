@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,8 +15,8 @@ export const enquirySchema = z.object({
   travellers: z.coerce.number().int().min(1, "How many are travelling?").max(30),
   budget: z.string().max(50).optional(),
   message: z.string().trim().min(10, "Please tell us a little more").max(2000),
-  consent: z.literal("on", { error: "Please agree to the Privacy Policy" }),
-  company: z.string().max(0).optional().or(z.literal("")),
+  consent: z.string({ required_error: "Please agree to the Privacy Policy" }).refine((v) => v === "on", "Please agree to the Privacy Policy"),
+  company: z.string().max(0).optional(),
 });
 type FormValues = z.infer<typeof enquirySchema>;
 type Errors = Partial<Record<keyof FormValues, string>>;
@@ -28,7 +28,7 @@ export function EnquiryForm({ defaultDestination = "", packageTitle, source = "w
   const [failed, setFailed] = useState(false);
   const input = "mt-1 w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFailed(false);
     const form = e.currentTarget;
