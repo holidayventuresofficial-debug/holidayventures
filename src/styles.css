@@ -37,37 +37,43 @@
   --color-forest-deep: var(--forest-deep);
   --color-cream: var(--cream);
   --color-glow: var(--glow);
+  --color-sky: var(--sky);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
 }
 
 :root {
   --radius: 1rem;
-  --forest: oklch(0.33 0.055 172);      /* #0F3D33 */
-  --forest-deep: oklch(0.22 0.04 172);
-  --cream: oklch(0.982 0.007 85);       /* #FAF8F3 */
-  --sand: oklch(0.9 0.035 80);
-  --glow: oklch(0.86 0.12 75);
+  --forest: #0b3a8c;
+  --forest-deep: #0a2f73;
+  --cream: #ffffff;
+  --sand: #eff6ff;
+  --glow: #f2a900;
+  --sky: #9ed8ff;
+  --whatsapp: #25d366;
+  --whatsapp-foreground: #ffffff;
   --background: var(--cream);
-  --foreground: oklch(0.25 0.035 172);
-  --card: oklch(1 0 0);
+  --foreground: #12305f;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  --popover: #ffffff;
   --popover-foreground: var(--foreground);
   --primary: var(--forest);
   --primary-foreground: var(--cream);
   --secondary: var(--sand);
   --secondary-foreground: var(--forest);
-  --muted: oklch(0.95 0.012 85);
-  --muted-foreground: oklch(0.48 0.025 172);
-  --accent: oklch(0.63 0.2 38);          /* #E8541E */
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.015 85);
-  --input: oklch(0.88 0.015 85);
+  --muted: #f4f8fd;
+  --muted-foreground: #557099;
+  --accent: #0b5ed7;
+  --accent-foreground: #ffffff;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --border: #dbe7f5;
+  --input: #cbdaf0;
   --ring: var(--accent);
-  --shadow-soft: 0 20px 50px -24px color-mix(in oklab, var(--forest) 35%, transparent);
-  --shadow-lift: 0 34px 70px -30px color-mix(in oklab, var(--forest) 55%, transparent);
-  --gradient-hero: radial-gradient(ellipse at 70% 40%, oklch(0.32 0.06 190) 0%, var(--forest-deep) 55%, oklch(0.14 0.03 190) 100%);
+  --shadow-soft: 0 20px 50px -24px color-mix(in oklab, var(--forest) 30%, transparent);
+  --shadow-lift: 0 34px 70px -30px color-mix(in oklab, var(--forest) 48%, transparent);
+  --gradient-hero: radial-gradient(ellipse at 70% 40%, #1558b0 0%, var(--forest-deep) 55%, #061f4f 100%);
   --gradient-fade: linear-gradient(to top, color-mix(in oklab, var(--forest-deep) 85%, transparent), transparent 65%);
 }
 

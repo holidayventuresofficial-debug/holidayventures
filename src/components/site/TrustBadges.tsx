@@ -4,17 +4,17 @@ import { site } from "@/data/site";
 // Text-based ATOL / IATA marks. Replace with official artwork once licence numbers are confirmed.
 export function AtolMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className}`} title={`ATOL protected · ${site.atolNumber}`}>
+    <span className={`inline-flex items-center gap-1.5 ${className}`} title="Holiday Ventures holds its own ATOL licence">
       <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-current text-[8px] font-bold tracking-tight">ATOL</span>
-      <span className="text-[11px] leading-tight">ATOL Protected<br /><span className="opacity-70">{site.atolNumber}</span></span>
+      <span className="text-[11px] leading-tight">ATOL Protected<br /><span className="opacity-70">Own licence</span></span>
     </span>
   );
 }
 export function IataMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className}`} title={`IATA accredited · ${site.iataNumber}`}>
+    <span className={`inline-flex items-center gap-1.5 ${className}`} title="Holiday Ventures holds its own IATA licence">
       <span className="rounded border-2 border-current px-1 text-[10px] font-bold italic">IATA</span>
-      <span className="text-[11px] leading-tight">IATA Accredited<br /><span className="opacity-70">{site.iataNumber}</span></span>
+      <span className="text-[11px] leading-tight">IATA Accredited<br /><span className="opacity-70">Own licence</span></span>
     </span>
   );
 }
