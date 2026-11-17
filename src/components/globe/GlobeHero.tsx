@@ -33,11 +33,11 @@ export function GlobeHero() {
           {mode === "3d" ? (
             <Suspense fallback={null}><GlobeScene onSelect={setSelected} active={selected?.slug ?? null} reducedMotion={reduced} /></Suspense>
           ) : mode === "static" ? (
-            <div className="flex h-full items-center justify-center"><img src="/textures/earth.jpg" alt="" className="aspect-square w-[70%] rounded-full object-cover opacity-90 shadow-lift" /></div>
+            <div className="flex h-full items-center justify-center"><img src="/textures/earth.jpg" alt="" className="aspect-square w-[70%] rounded-full object-cover" /></div>
           ) : null}
         </ClientOnly>
       </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/90 via-forest-deep/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/85 via-transparent to-transparent lg:via-forest-deep/10" />
       <div className="container-x pointer-events-none flex min-h-[100svh] flex-col justify-center pb-48 pt-36">
         <div className="max-w-xl animate-fade-up">
           <p className="eyebrow text-glow">UK holiday specialists · ATOL & IATA licensed</p>

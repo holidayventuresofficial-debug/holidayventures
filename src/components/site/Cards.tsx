@@ -26,11 +26,11 @@ export function PackageCard({ p }: { p: HolidayPackage }) {
   const tilt = useTilt();
   const img = packageImages(p.slug)[0];
   return (
-    <div {...tilt} className="group h-full rounded-3xl bg-card shadow-soft transition-transform duration-700 ease-out will-change-transform">
+    <div {...tilt} className="group h-full rounded-3xl border border-border bg-card transition-transform duration-700 ease-out will-change-transform">
       <Link to="/holiday-package/$slug" params={{ slug: p.slug }} className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl">
           <SmartImg src={img?.url} alt={`${p.title}: ${img?.title ?? p.location}`} className="h-full w-full transition-transform duration-[1.6s] group-hover:scale-105" />
-          <span className="absolute left-4 top-4 rounded-full glass px-3 py-1 text-xs font-medium text-primary">{p.nights} nights</span>
+          <span className="absolute left-4 top-4 rounded-full bg-card px-3 py-1 text-xs font-medium text-primary">{p.nights} nights</span>
         </div>
         <div className="flex flex-1 flex-col p-6">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin className="h-3.5 w-3.5" />{p.location}</p>
@@ -52,13 +52,12 @@ export function PackageCard({ p }: { p: HolidayPackage }) {
 export function DestinationCard({ d, tall = false }: { d: Destination; tall?: boolean }) {
   const img = destImages(d.slug)[0];
   return (
-    <Link to="/destinations/$slug" params={{ slug: d.slug }} className={`group relative block overflow-hidden rounded-3xl shadow-soft ${tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}>
-      <SmartImg src={img?.url} alt={`${d.name}: ${img?.title ?? d.summary}`} className="absolute inset-0 h-full w-full transition-transform duration-[2s] group-hover:scale-110" />
-      <div className="absolute inset-0 bg-fade" />
-      <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
-        <p className="text-xs uppercase tracking-widest text-cream/70">{d.region}</p>
-        <h3 className="mt-1 text-3xl">{d.name}</h3>
-        <p className="mt-1 text-sm text-cream/80">{d.priceFrom ? `From ${gbp(d.priceFrom)} pp` : "Tailor-made · price on enquiry"}</p>
+    <Link to="/destinations/$slug" params={{ slug: d.slug }} className="group block overflow-hidden rounded-3xl border border-border bg-card">
+      <div className={`overflow-hidden ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}><SmartImg src={img?.url} alt={`${d.name}: ${img?.title ?? d.summary}`} className="h-full w-full transition-transform duration-[2s] group-hover:scale-105" /></div>
+      <div className="p-5">
+        <p className="text-xs uppercase tracking-widest text-muted-foreground">{d.region}</p>
+        <h3 className="mt-1 text-2xl text-primary">{d.name}</h3>
+        <p className="mt-1 text-sm text-accent">{d.priceFrom ? `From ${gbp(d.priceFrom)} pp` : "Tailor-made · price on enquiry"}</p>
       </div>
     </Link>
   );

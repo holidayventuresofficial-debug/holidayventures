@@ -10,6 +10,7 @@ import { PackageCard, SmartImg } from "@/components/site/Cards";
 import { Faq } from "@/components/site/Faq";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PanoViewer } from "@/components/pano/PanoViewer";
+import { panoramaForDestination } from "@/data/panoramas";
 import { AtolMark, IataMark } from "@/components/site/TrustBadges";
 import { Button } from "@/components/ui/button";
 import { site, whatsappUrl } from "@/data/site";
@@ -49,9 +50,9 @@ function Page() {
         </div>
       </header>
       <section className="container-x -mt-2 pt-10" aria-label="Photo gallery">
-        <div className="overflow-hidden rounded-3xl shadow-lift"><SmartImg src={imgs[active]?.url} alt={imgs[active]?.title ?? p.title} eager className="aspect-[16/8] w-full" /></div>
+        <div className="overflow-hidden rounded-3xl"><SmartImg src={imgs[active]?.url} alt={imgs[active]?.title ?? p.title} eager className="aspect-[16/8] w-full" /></div>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {imgs.map((im, i) => <li key={im.url}><button onClick={() => setActive(i)} aria-label={`Show photo: ${im.title}`} className={`block overflow-hidden rounded-xl ring-2 transition ${i === active ? "ring-accent" : "ring-transparent opacity-75 hover:opacity-100"}`}><SmartImg src={im.url} alt={im.title} className="aspect-[4/3] w-full" /></button></li>)}
+          {imgs.map((im, i) => <li key={im.url}><button onClick={() => setActive(i)} aria-label={`Show photo: ${im.title}`} className={`block overflow-hidden rounded-xl ring-2 transition ${i === active ? "ring-accent" : "ring-transparent"}`}><SmartImg src={im.url} alt={im.title} className="aspect-[4/3] w-full" /></button></li>)}
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">Photos: Wikimedia Commons (free licences). {imgs[active]?.title}</p>
       </section>
@@ -61,7 +62,7 @@ function Page() {
           <Section title="What's included"><ul className="!list-none !pl-0">{p.inclusions.map((i) => <li key={i} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" />{i}</li>)}</ul></Section>
           <Section title="Itinerary"><p>[Day-by-day itinerary TBC.] Your consultant will share a detailed itinerary with your quote, including flight times, check-in dates and transfer arrangements for each stop.</p></Section>
           <Section title="Where you'll stay"><p>{p.hotel}. We can suggest alternatives at different price points if you'd like to compare.</p></Section>
-          <section className="py-12"><h2 className="text-3xl text-primary">Look around in 360°</h2><div className="mt-6"><PanoViewer /></div></section>
+          <section className="py-12"><h2 className="text-3xl text-primary">Look around in 360°</h2><div className="mt-6"><PanoViewer key={p.slug} src={panoramaForDestination(p.destination).src} caption={panoramaForDestination(p.destination).caption} /></div></section>
           <Section title="How booking works"><ol className="list-decimal pl-5"><li>Send an enquiry with your preferred dates and departure airport.</li><li>We confirm live prices and availability, usually within one working day.</li><li>Pay a deposit to secure the booking; you'll get an ATOL Certificate.</li><li>Pay the balance before departure and receive your travel documents.</li></ol></Section>
           <p className="text-sm">More ideas: <Link to="/destinations/$slug" params={{ slug: dest.slug }} className="text-accent hover:underline">{dest.name} holidays</Link>{p.types.slice(0, 3).map((t) => <span key={t}>, <Link to="/holiday-types/$slug" params={{ slug: t }} className="text-accent hover:underline">{getType(t)?.name.toLowerCase()} holidays</Link></span>)}.</p>
         </article>

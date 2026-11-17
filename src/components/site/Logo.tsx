@@ -1,13 +1,13 @@
-import logoAsset from "@/assets/holiday-ventures-logo.png.asset.json";
+import logoAsset from "@/assets/holiday-ventures-logo-gold.png.asset.json";
 
-export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+export function Logo({ className = "" }: { light?: boolean; className?: string }) {
   return (
     <img
       src={logoAsset.url}
       alt="Holiday Ventures"
-      width={1104}
-      height={650}
-      className={`h-11 w-auto max-w-40 object-contain ${light ? "drop-shadow-[0_2px_8px_rgba(255,255,255,0.18)]" : ""} ${className}`}
+      width={1774}
+      height={887}
+      className={`h-12 w-auto max-w-44 rounded-md object-contain ${className}`}
     />
   );
 }
