@@ -1,16 +1,11 @@
 # Holiday Ventures update roadmap
 
-- [ ] Remove home/header trust strips; footer-only ATOL, IATA and Trustpilot slot
-- [ ] Replace logo with letters-only dimensional treatment; update sky header and WhatsApp icon
-- [ ] Add threaded, browser-local AI holiday assistant on every page
-- [ ] Make card and gallery imagery sharp, immediate, unique and resilient
-- [ ] Add hover/touch 360-degree controls on home and package galleries
-- [ ] Add email-backed contact enquiry form with package prefill and validation
-- [ ] Add ten original country guide articles with SEO, schema and filters
-- [ ] Add marked sample-review slider below the existing home FAQ
-- [ ] Replace the wordmark with the uploaded Holiday Ventures logo
-- [ ] Brighten the header globe for desktop and mobile visibility
-- [ ] Add package-specific 360° panoramas and a homepage panorama switcher
-- [ ] Remove blur and shadow treatments from holiday, package and offer imagery
-- [ ] Audit sitemap and final route metadata
-- [ ] Verify rules with focused tests, full TypeScript/build checks, mobile/desktop and form-submission flows
+- [ ] Revert superseded assistant/sky/card changes; preserve existing globe, layouts and package pages
+- [ ] Add uploaded HV logo as a CDN asset, favicon, header and footer logo
+- [ ] Apply logo-led blue/white/gold theme and rebuild the four-column footer without Trustpilot
+- [ ] Build original SEO About, Contact, Online Safety, Privacy, Terms and Disclaimer pages
+- [ ] Store contact submissions in Lovable Cloud and email them when the sender domain is configured
+- [ ] Add floating WhatsApp button on every page
+- [ ] Build blog listing and 10 original 900–1,200-word posts with SEO, schema, filters and links
+- [ ] Add package-specific panorama data and homepage panorama switcher without changing other package content
+- [ ] Generate sitemap/meta coverage, add focused rule tests, and verify desktop/mobile flows and build

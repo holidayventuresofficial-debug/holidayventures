@@ -44,36 +44,36 @@
 
 :root {
   --radius: 1rem;
-  --forest: oklch(0.33 0.055 172);      /* #0F3D33 */
-  --forest-deep: oklch(0.22 0.04 172);
-  --cream: oklch(0.982 0.007 85);       /* #FAF8F3 */
-  --sand: oklch(0.9 0.035 80);
-  --glow: oklch(0.86 0.12 75);
-  --sky: oklch(0.78 0.12 235);
-  --whatsapp: oklch(0.72 0.19 145);
-  --whatsapp-foreground: oklch(0.99 0 0);
+  --forest: #0b3a8c;
+  --forest-deep: #0a2f73;
+  --cream: #ffffff;
+  --sand: #eff6ff;
+  --glow: #f2a900;
+  --sky: #9ed8ff;
+  --whatsapp: #25d366;
+  --whatsapp-foreground: #ffffff;
   --background: var(--cream);
-  --foreground: oklch(0.25 0.035 172);
-  --card: oklch(1 0 0);
+  --foreground: #12305f;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  --popover: #ffffff;
   --popover-foreground: var(--foreground);
   --primary: var(--forest);
   --primary-foreground: var(--cream);
   --secondary: var(--sand);
   --secondary-foreground: var(--forest);
-  --muted: oklch(0.95 0.012 85);
-  --muted-foreground: oklch(0.48 0.025 172);
-  --accent: oklch(0.63 0.2 38);          /* #E8541E */
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.015 85);
-  --input: oklch(0.88 0.015 85);
+  --muted: #f4f8fd;
+  --muted-foreground: #557099;
+  --accent: #0b5ed7;
+  --accent-foreground: #ffffff;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --border: #dbe7f5;
+  --input: #cbdaf0;
   --ring: var(--accent);
-  --shadow-soft: 0 20px 50px -24px color-mix(in oklab, var(--forest) 35%, transparent);
-  --shadow-lift: 0 34px 70px -30px color-mix(in oklab, var(--forest) 55%, transparent);
-  --gradient-hero: radial-gradient(ellipse at 70% 40%, oklch(0.32 0.06 190) 0%, var(--forest-deep) 55%, oklch(0.14 0.03 190) 100%);
+  --shadow-soft: 0 20px 50px -24px color-mix(in oklab, var(--forest) 30%, transparent);
+  --shadow-lift: 0 34px 70px -30px color-mix(in oklab, var(--forest) 48%, transparent);
+  --gradient-hero: radial-gradient(ellipse at 70% 40%, #1558b0 0%, var(--forest-deep) 55%, #061f4f 100%);
   --gradient-fade: linear-gradient(to top, color-mix(in oklab, var(--forest-deep) 85%, transparent), transparent 65%);
 }
 
@@ -110,23 +110,3 @@
 @utility animate-float { animation: float-slow 7s ease-in-out infinite; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @utility animate-fade-up { animation: fade-up 1.1s cubic-bezier(.2,.7,.2,1) both; }
-
-.logo-3d { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: .82; transform-style: preserve-3d; perspective: 500px; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-.logo-3d:hover { transform: perspective(500px) rotateX(7deg) rotateY(-10deg) translateY(-1px); }
-.logo-3d-word { color: var(--forest); font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; letter-spacing: .08em; text-shadow: 0 1px 0 var(--sand), 0 2px 0 color-mix(in oklab, var(--glow) 65%, var(--forest)), 0 4px 10px color-mix(in oklab, var(--forest-deep) 22%, transparent); }
-.logo-3d-word-small { font-size: .74rem; letter-spacing: .25em; margin-top: .38rem; }
-.logo-3d-light .logo-3d-word { color: var(--cream); text-shadow: 0 1px 0 var(--glow), 0 2px 0 color-mix(in oklab, var(--glow) 55%, var(--forest)), 0 4px 12px color-mix(in oklab, var(--forest-deep) 65%, transparent); }
-.sky-copy { text-shadow: 0 2px 16px color-mix(in oklab, var(--cream) 85%, transparent); }
-.sky-nav { text-shadow: 0 1px 10px color-mix(in oklab, var(--cream) 90%, transparent); }
-.sky-cloud { position: absolute; width: 24rem; height: 8rem; border-radius: 50%; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--cream) 55%, transparent), transparent 68%); animation: cloud-drift 34s ease-in-out infinite alternate; }
-.sky-cloud-one { left: -8rem; top: 16%; }
-.sky-cloud-two { right: -5rem; top: 55%; animation-duration: 42s; animation-delay: -12s; }
-.sky-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 8px var(--cream); animation: star-twinkle 3.4s ease-in-out infinite; }
-.shooting-star { position: absolute; width: 5rem; height: 1px; background: linear-gradient(90deg, transparent, var(--cream)); transform: rotate(-24deg); opacity: 0; animation: shooting-star 11s ease-in infinite; }
-.shooting-star-one { left: 68%; top: 15%; }
-.shooting-star-two { left: 84%; top: 38%; animation-delay: 5.5s; animation-duration: 15s; }
-@keyframes cloud-drift { from { transform: translate3d(-3%,0,0) scale(.96); } to { transform: translate3d(12%,-4%,0) scale(1.05); } }
-@keyframes star-twinkle { 0%,100% { opacity: .18; transform: scale(.75); } 50% { opacity: .85; transform: scale(1.3); } }
-@keyframes shooting-star { 0%,72% { opacity: 0; transform: translate(0,0) rotate(-24deg); } 75% { opacity: .85; } 84%,100% { opacity: 0; transform: translate(-12rem,6rem) rotate(-24deg); } }
-@media (max-width: 640px) { .logo-3d-word { font-size: .95rem; } .logo-3d-word-small { font-size: .62rem; } .sky-cloud { width: 15rem; } }
-
