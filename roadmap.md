@@ -8,4 +8,9 @@
 - [ ] Add email-backed contact enquiry form with package prefill and validation
 - [ ] Add ten original country guide articles with SEO, schema and filters
 - [ ] Add marked sample-review slider below the existing home FAQ
-- [ ] Verify rules with focused tests and check desktop/mobile flows and preview build
+- [ ] Replace the wordmark with the uploaded Holiday Ventures logo
+- [ ] Brighten the header globe for desktop and mobile visibility
+- [ ] Add package-specific 360° panoramas and a homepage panorama switcher
+- [ ] Remove blur and shadow treatments from holiday, package and offer imagery
+- [ ] Audit sitemap and final route metadata
+- [ ] Verify rules with focused tests, full TypeScript/build checks, mobile/desktop and form-submission flows
