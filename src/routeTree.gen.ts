@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EnquireRouteImport } from './routes/enquire'
@@ -19,9 +20,7 @@ import { Route as OnlineSafetyRouteImport } from './routes/online-safety'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SpecialOffersRouteImport } from './routes/special-offers'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
-import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as HolidayPackageSlugRouteImport } from './routes/holiday-package.$slug'
@@ -37,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -79,19 +83,9 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
-  id: '/terms-and-conditions',
-  path: '/terms-and-conditions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
@@ -128,6 +122,7 @@ const DestinationsSlugSubRoute = DestinationsSlugSubRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
@@ -136,12 +131,10 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/blog/$slug': typeof BlogSlugRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
-  '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/holiday-types/': typeof HolidayTypesIndexRoute
   '/destinations/$slug/$sub': typeof DestinationsSlugSubRoute
@@ -149,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
@@ -157,12 +151,10 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/blog/$slug': typeof BlogSlugRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
-  '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/holiday-types': typeof HolidayTypesIndexRoute
   '/destinations/$slug/$sub': typeof DestinationsSlugSubRoute
@@ -171,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/enquire': typeof EnquireRoute
@@ -179,12 +172,10 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/special-offers': typeof SpecialOffersRoute
   '/terms': typeof TermsRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/blog/$slug': typeof BlogSlugRoute
+  '/api/chat': typeof ApiChatRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/holiday-package/$slug': typeof HolidayPackageSlugRoute
   '/holiday-types/$slug': typeof HolidayTypesSlugRoute
-  '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/holiday-types/': typeof HolidayTypesIndexRoute
   '/destinations/$slug_/$sub': typeof DestinationsSlugSubRoute
@@ -194,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/blog'
     | '/contact'
     | '/disclaimer'
     | '/enquire'
@@ -202,12 +194,10 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
-    | '/blog/$slug'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
-    | '/blog/'
     | '/destinations/'
     | '/holiday-types/'
     | '/destinations/$slug/$sub'
@@ -215,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/blog'
     | '/contact'
     | '/disclaimer'
     | '/enquire'
@@ -223,12 +214,10 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
-    | '/blog/$slug'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
-    | '/blog'
     | '/destinations'
     | '/holiday-types'
     | '/destinations/$slug/$sub'
@@ -236,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/blog'
     | '/contact'
     | '/disclaimer'
     | '/enquire'
@@ -244,12 +234,10 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/special-offers'
     | '/terms'
-    | '/terms-and-conditions'
-    | '/blog/$slug'
+    | '/api/chat'
     | '/destinations/$slug'
     | '/holiday-package/$slug'
     | '/holiday-types/$slug'
-    | '/blog/'
     | '/destinations/'
     | '/holiday-types/'
     | '/destinations/$slug_/$sub'
@@ -258,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EnquireRoute: typeof EnquireRoute
@@ -266,12 +255,10 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SpecialOffersRoute: typeof SpecialOffersRoute
   TermsRoute: typeof TermsRoute
-  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
-  BlogSlugRoute: typeof BlogSlugRoute
+  ApiChatRoute: typeof ApiChatRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   HolidayPackageSlugRoute: typeof HolidayPackageSlugRoute
   HolidayTypesSlugRoute: typeof HolidayTypesSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   HolidayTypesIndexRoute: typeof HolidayTypesIndexRoute
   DestinationsSlugSubRoute: typeof DestinationsSlugSubRoute
@@ -291,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -349,25 +343,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms-and-conditions': {
-      id: '/terms-and-conditions'
-      path: '/terms-and-conditions'
-      fullPath: '/terms-and-conditions'
-      preLoaderRoute: typeof TermsAndConditionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations/': {
@@ -418,6 +398,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   EnquireRoute: EnquireRoute,
@@ -426,12 +407,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SpecialOffersRoute: SpecialOffersRoute,
   TermsRoute: TermsRoute,
-  TermsAndConditionsRoute: TermsAndConditionsRoute,
-  BlogSlugRoute: BlogSlugRoute,
+  ApiChatRoute: ApiChatRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   HolidayPackageSlugRoute: HolidayPackageSlugRoute,
   HolidayTypesSlugRoute: HolidayTypesSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   HolidayTypesIndexRoute: HolidayTypesIndexRoute,
   DestinationsSlugSubRoute: DestinationsSlugSubRoute,

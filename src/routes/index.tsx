@@ -8,7 +8,7 @@ import { PackageCard, DestinationCard, SmartImg } from "@/components/site/Cards"
 import { Reveal } from "@/components/site/Reveal";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Faq, type FaqItem } from "@/components/site/Faq";
-import { PanoSwitcher } from "@/components/pano/PanoSwitcher";
+import { PanoViewer } from "@/components/pano/PanoViewer";
 import { Button } from "@/components/ui/button";
 import { packages } from "@/data/packages";
 import { destinations, popularSlugs } from "@/data/destinations";
@@ -89,9 +89,10 @@ function Home() {
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
             {gridTypes.map((t, i) => (
               <Reveal key={t.slug} delay={i * 0.05}>
-                <Link to="/holiday-types/$slug" params={{ slug: t.slug }} className="group block overflow-hidden rounded-3xl border border-border bg-card">
-                  <div className="aspect-square overflow-hidden"><SmartImg src={typeImages(t.slug)[0]?.url} alt={`${t.name} holidays`} className="h-full w-full transition-transform duration-[2s] group-hover:scale-105" /></div>
-                  <div className="p-4"><h3 className="text-xl text-primary">{t.name}</h3><p className="text-xs text-muted-foreground">Tailored quote</p></div>
+                <Link to="/holiday-types/$slug" params={{ slug: t.slug }} className="group relative block aspect-square overflow-hidden rounded-3xl">
+                  <SmartImg src={typeImages(t.slug)[0]?.url} alt={`${t.name} holidays`} className="absolute inset-0 h-full w-full transition-transform duration-[2s] group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-fade" />
+                  <div className="absolute bottom-0 p-5 text-cream"><h3 className="text-xl">{t.name}</h3><p className="text-xs text-cream/75">Tailored quote</p></div>
                 </Link>
               </Reveal>
             ))}
@@ -105,9 +106,9 @@ function Home() {
           <Reveal>
             <p className="eyebrow text-glow">360° experience</p>
             <h2 id="pano-h" className="mt-2 text-4xl md:text-5xl">Step inside your holiday</h2>
-            <p className="mt-4 text-cream/75">Switch between destinations and look around before you book. Drag to explore and open full screen for the full effect. Resort and villa tours are added to package pages as they become available.</p>
+            <p className="mt-4 text-cream/75">Look around a beach before you book. Drag to explore and open full screen for the full effect. Resort and villa tours are added to package pages as they become available.</p>
           </Reveal>
-          <Reveal delay={0.1}><PanoSwitcher /></Reveal>
+          <Reveal delay={0.1}><PanoViewer /></Reveal>
         </div>
       </section>
 
@@ -136,7 +137,7 @@ function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {needsSlugs.map((s, i) => { const t = holidayTypes.find((h) => h.slug === s)!; return (
               <Reveal key={s} delay={i * 0.06}>
-                <Link to="/holiday-types/$slug" params={{ slug: s }} className="group flex items-center gap-5 rounded-3xl border border-border bg-card p-4 transition hover:-translate-y-1">
+                <Link to="/holiday-types/$slug" params={{ slug: s }} className="group flex items-center gap-5 rounded-3xl bg-card p-4 shadow-soft transition hover:-translate-y-1">
                   <SmartImg src={typeImages(s)[0]?.url} alt={`${t.name} holidays`} className="h-24 w-24 shrink-0 rounded-2xl" />
                   <div><h3 className="text-xl text-primary group-hover:text-accent">{t.name}</h3><p className="mt-1 text-sm text-muted-foreground">{t.summary}</p></div>
                 </Link>

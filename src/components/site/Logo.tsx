@@ -1,13 +1,9 @@
-import logoAsset from "@/assets/holiday-ventures-logo-gold.png.asset.json";
-
-export function Logo({ className = "" }: { light?: boolean; className?: string }) {
+// Letters-only dimensional wordmark. Replace this single component when the client supplies final artwork.
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <img
-      src={logoAsset.url}
-      alt="Holiday Ventures"
-      width={1774}
-      height={887}
-      className={`h-12 w-auto max-w-44 rounded-md object-contain ${className}`}
-    />
+    <span className={`logo-3d ${light ? "logo-3d-light" : ""}`} aria-label="Holiday Ventures">
+      <span className="logo-3d-word" aria-hidden="true">HOLIDAY</span>
+      <span className="logo-3d-word logo-3d-word-small" aria-hidden="true">VENTURES</span>
+    </span>
   );
 }
