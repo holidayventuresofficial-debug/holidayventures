@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X, ChevronDown } from "lucide-react";
 import { Logo } from "./Logo";
@@ -14,10 +14,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<MenuName>(null);
   const [mobile, setMobile] = useState(false);
-  const { pathname } = useLocation();
-  const onSky = pathname === "/" && !scrolled && !open;
   const solid = scrolled || Boolean(open);
-  const light = !solid && !onSky;
+  const light = !solid;
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -31,7 +29,7 @@ export function Header() {
       <div className={`transition-all duration-700 ${solid ? "bg-cream/95 shadow-soft backdrop-blur-xl" : "bg-transparent"}`}>
         <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
           <Link to="/" onClick={close} aria-label="Holiday Ventures home"><Logo light={light} /></Link>
-          <nav aria-label="Main" className={`hidden items-center gap-1 lg:flex ${light ? "text-cream" : "text-primary"} ${onSky ? "sky-nav" : ""}`}>
+          <nav aria-label="Main" className={`hidden items-center gap-1 lg:flex ${light ? "text-cream" : "text-primary"}`}>
             <button onMouseEnter={() => setOpen("dest")} onClick={() => setOpen(open === "dest" ? null : "dest")} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium hover:text-accent" aria-expanded={open === "dest"}>Destinations <ChevronDown className="h-3.5 w-3.5" /></button>
             <button onMouseEnter={() => setOpen("types")} onClick={() => setOpen(open === "types" ? null : "types")} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium hover:text-accent" aria-expanded={open === "types"}>Holiday Types <ChevronDown className="h-3.5 w-3.5" /></button>
             {([["/special-offers","Special Offers"],["/about","About"],["/blog","Blog"],["/contact","Contact"]] as const).map(([to, label]) => (
@@ -39,7 +37,7 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={`tel:${site.phoneIntl}`} className={`hidden text-sm font-semibold xl:block ${light ? "text-cream" : "text-primary"} ${onSky ? "sky-nav" : ""}`}>{site.phone}</a>
+            <a href={`tel:${site.phoneIntl}`} className={`hidden text-sm font-semibold xl:block ${light ? "text-cream" : "text-primary"}`}>{site.phone}</a>
             <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-soft transition hover:scale-105"><WhatsAppIcon /></a>
             <Button asChild variant="cta" className="hidden h-10 px-5 sm:inline-flex"><Link to="/enquire">Enquire Now</Link></Button>
             <button onClick={() => setMobile(true)} className={`grid h-10 w-10 place-items-center lg:hidden ${light ? "text-cream" : "text-primary"}`} aria-label="Open menu"><Menu /></button>

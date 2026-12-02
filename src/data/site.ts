@@ -6,9 +6,9 @@ export const site = {
   email: "info@holidayventures.co.uk",
   phone: "0203 627 9555",
   phoneIntl: "+442036279555",
-  whatsapp: "447000000000", // PLACEHOLDER: replace with the real WhatsApp number (international format, no +)
+  whatsapp: "442036279555",
   address: { line1: "Office 2, 58 Coldharbour Lane", town: "Hayes", region: "England", postcode: "UB3 3ES", country: "GB" },
-  visitNote: "Please contact us to arrange a visit.",
+  visitNote: "Mon–Fri 9:30am–6:00pm · Sat 10:00am–4:00pm · Sun closed",
   atolNumber: "[ATOL number TBC]",
   iataNumber: "[IATA number TBC]",
   social: { facebook: "#", instagram: "#", youtube: "#", tiktok: "#" },

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { type Destination } from "@/data/destinations";
 import { gbp } from "@/data/packages";
 import { SearchBar } from "@/components/site/SearchBar";
-import skyImage from "@/assets/daytime-sky.jpg";
 
 const GlobeScene = lazy(() => import("./GlobeScene"));
 
@@ -28,13 +27,7 @@ export function GlobeHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-sky text-primary" aria-labelledby="hero-h">
-      <img src={skyImage} alt="" width={1920} height={1088} loading="eager" fetchPriority="high" className="absolute inset-0 -z-30 h-full w-full object-cover" />
-      {!reduced && <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
-        <span className="sky-cloud sky-cloud-one" /><span className="sky-cloud sky-cloud-two" />
-        {[12, 24, 38, 51, 66, 79, 88].map((left, i) => <span key={left} className="sky-star" style={{ left: `${left}%`, top: `${12 + (i % 3) * 14}%`, animationDelay: `${i * 0.7}s` }} />)}
-        <span className="shooting-star shooting-star-one" /><span className="shooting-star shooting-star-two" />
-      </div>}
+    <section className="relative isolate min-h-[100svh] overflow-hidden bg-hero text-cream" aria-labelledby="hero-h">
       <div data-globe className="absolute inset-0 -z-10 lg:left-[28%]">
         <ClientOnly fallback={null}>
           {mode === "3d" ? (
@@ -44,14 +37,15 @@ export function GlobeHero() {
           ) : null}
         </ClientOnly>
       </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/70 via-forest-deep/15 to-transparent" />
       <div className="container-x pointer-events-none flex min-h-[100svh] flex-col justify-center pb-48 pt-36">
-        <div className="sky-copy max-w-xl animate-fade-up">
-          <p className="eyebrow">UK holiday specialists · ATOL & IATA licensed</p>
-          <h1 id="hero-h" className="mt-5 text-5xl leading-[1.05] md:text-7xl">Your World.<br /><em className="text-primary">Beautifully</em> Planned.</h1>
-          <p className="mt-6 max-w-md text-lg text-primary/85">Tailor-made holidays from the UK to 36 destinations, with flights, hotels and transfers arranged by one team. Spin the globe to start exploring.</p>
+        <div className="max-w-xl animate-fade-up">
+          <p className="eyebrow text-glow">UK holiday specialists · ATOL & IATA licensed</p>
+          <h1 id="hero-h" className="mt-5 text-5xl leading-[1.05] md:text-7xl">Your World.<br /><em className="text-glow">Beautifully</em> Planned.</h1>
+          <p className="mt-6 max-w-md text-lg text-cream/85">Tailor-made holidays from the UK to 36 destinations, with flights, hotels and transfers arranged by one team. Spin the globe to start exploring.</p>
           <div className="pointer-events-auto mt-9 flex flex-wrap gap-3">
             <Button asChild variant="cta" size="xl"><Link to="/special-offers">Explore Holidays</Link></Button>
-            <Button asChild variant="forest" size="xl"><Link to="/enquire">Enquire Now</Link></Button>
+            <Button asChild variant="ghostLight" size="xl"><Link to="/enquire">Enquire Now</Link></Button>
           </div>
         </div>
       </div>

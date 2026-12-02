@@ -24,7 +24,7 @@ function Earth() {
   return (
     <mesh>
       <sphereGeometry args={[R, 96, 96]} />
-      <meshStandardMaterial map={map} bumpMap={bump} bumpScale={0.6} roughness={0.85} metalness={0.05} />
+      <meshStandardMaterial map={map} bumpMap={bump} bumpScale={0.25} roughness={0.9} metalness={0} emissive="#ffffff" emissiveMap={map} emissiveIntensity={0.3} />
     </mesh>
   );
 }
@@ -103,9 +103,9 @@ export default function GlobeScene({ onSelect, active, reducedMotion }: { onSele
   const [dragging, setDragging] = useState(false);
   return (
     <Canvas camera={{ position: [0, 0, 6.2], fov: 42 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} onPointerMissed={() => onSelect(null)}>
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[-5, 3, 5]} intensity={2.2} color="#fff4e0" />
-      <directionalLight position={[5, -2, -4]} intensity={0.4} color="#7fd1c7" />
+      <ambientLight intensity={1.05} />
+      <directionalLight position={[-5, 3, 5]} intensity={2.8} color="#fff4e0" />
+      <directionalLight position={[5, -2, -4]} intensity={0.65} color="#7fd1c7" />
       <Stars radius={60} depth={40} count={2500} factor={3} saturation={0} fade speed={reducedMotion ? 0 : 0.4} />
       <GlobeGroup onSelect={onSelect} active={active} idleRotate={!reducedMotion && !dragging} />
       <mesh scale={1.17}>

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project implementation rules
+
+- Keep client-imported browser UI separate from server-only logic, and use typed TanStack file routes for public HTTP endpoints so secrets and user data remain server-side.
+- Keep chat history in browser localStorage by thread ID and route, because visitors requested separate restorable threads without accounts.
+- Keep public travel guide content in typed, source-controlled data modules and render each guide from a dedicated route so its SEO metadata and schema remain unique.

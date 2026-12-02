@@ -1,9 +1,13 @@
-// Letters-only dimensional wordmark. Replace this single component when the client supplies final artwork.
+import logo from "@/assets/holiday-ventures-logo.png.asset.json";
+
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className={`logo-3d ${light ? "logo-3d-light" : ""}`} aria-label="Holiday Ventures">
-      <span className="logo-3d-word" aria-hidden="true">HOLIDAY</span>
-      <span className="logo-3d-word logo-3d-word-small" aria-hidden="true">VENTURES</span>
-    </span>
+    <img
+      src={logo.url}
+      alt="Holiday Ventures"
+      width={1015}
+      height={695}
+      className={`h-14 w-[84px] object-contain md:w-[96px] ${light ? "drop-shadow-md" : ""}`}
+    />
   );
 }
