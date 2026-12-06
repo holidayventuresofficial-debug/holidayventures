@@ -6,7 +6,6 @@ import { getArticle, articles } from "@/data/blog";
 import { destinations } from "@/data/destinations";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
-import { articleCategories } from "@/data/blog";
 import { faqLd, ldScript, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
