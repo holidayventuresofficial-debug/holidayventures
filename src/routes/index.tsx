@@ -1,33 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef } from "react";
-import { ArrowLeft, ArrowRight, Hotel, UtensilsCrossed, Sparkles, Heart, UserRound, BadgePoundSterling, Route as RouteIcon, Facebook, Instagram, Youtube } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Quote, Hotel, UtensilsCrossed, Sparkles, Heart, UserRound, BadgePoundSterling, Route as RouteIcon, Facebook, Instagram, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import { GlobeHero } from "@/components/globe/GlobeHero";
-import { TrustStrip } from "@/components/site/TrustBadges";
 import { PackageCard, DestinationCard, SmartImg } from "@/components/site/Cards";
 import { Reveal } from "@/components/site/Reveal";
 import { Testimonials } from "@/components/site/Testimonials";
-import { Faq, type FaqItem } from "@/components/site/Faq";
+import { Faq } from "@/components/site/Faq";
 import { PanoViewer } from "@/components/pano/PanoViewer";
 import { Button } from "@/components/ui/button";
 import { packages } from "@/data/packages";
 import { destinations, popularSlugs } from "@/data/destinations";
 import { holidayTypes, needsSlugs, typeImages } from "@/data/holidayTypes";
 import { site } from "@/data/site";
-import { faqLd, ldScript, pageMeta } from "@/lib/seo";
-
-const faqs: FaqItem[] = [
-  { q: "Are Holiday Ventures holidays ATOL protected?", a: "Yes. We hold our own ATOL licence, so flight-inclusive packages booked with us are financially protected. You receive an ATOL Certificate when you book." },
-  { q: "Can I change the hotels or nights in a package?", a: "Yes. Every package is a starting point. We can change hotels, room types, board basis, nights and departure airport, and requote before you commit." },
-  { q: "What happens after I send an enquiry?", a: "A travel consultant reviews your details and contacts you, usually within one working day, with suggested options and a clear quote. Nothing is booked until you confirm." },
-  { q: "Do prices include flights?", a: "Most of our packages include return flights and transfers. Each package lists exactly what is included, and the price shown is the starting price per person, per couple or per family as stated." },
-  { q: "Can I pay in instalments?", a: "Many bookings can be secured with a deposit and paid off in stages before departure. Your consultant will explain the payment schedule for your trip." },
-];
+import { homeFaqs } from "@/data/faqs";
+import { articles } from "@/data/blog";
+import { ldScript, pageMeta, faqLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => {
     const m = pageMeta({ title: "Holiday Ventures | Tailor-made Holidays from the UK", description: "ATOL & IATA licensed UK tour operator. Tailor-made holidays to the Maldives, Thailand, USA and 30+ destinations, with flights and transfers.", path: "/" });
-    return { ...m, scripts: [ldScript(faqLd(faqs))] };
+    return { ...m, scripts: [ldScript(faqLd(homeFaqs))] };
   },
   component: Home,
 });
@@ -45,13 +38,15 @@ const whyItems = [
 function Home() {
   const rail = useRef<HTMLDivElement>(null);
   const scroll = (d: number) => rail.current?.scrollBy({ left: d * 380, behavior: "smooth" });
-  const popular = popularSlugs.map((s) => destinations.find((d) => d.slug === s)!);
+  const popular = popularSlugs.flatMap((slug) => {
+    const destination = destinations.find((item) => item.slug === slug);
+    return destination ? [destination] : [];
+  });
   const gridTypes = holidayTypes.filter((t) => t.group === "Style").slice(0, 8);
 
   return (
     <>
       <GlobeHero />
-      <TrustStrip />
 
       <section className="py-24" aria-labelledby="pkg-h">
         <div className="container-x">
@@ -135,7 +130,7 @@ function Home() {
         <div className="container-x">
           <Reveal><p className="eyebrow">Holidays for every need</p><h2 id="need-h" className="mt-2 text-4xl text-primary md:text-5xl">From bank holidays to honeymoons</h2></Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {needsSlugs.map((s, i) => { const t = holidayTypes.find((h) => h.slug === s)!; return (
+            {needsSlugs.map((s, i) => { const t = holidayTypes.find((h) => h.slug === s); if (!t) return null; return (
               <Reveal key={s} delay={i * 0.06}>
                 <Link to="/holiday-types/$slug" params={{ slug: s }} className="group flex items-center gap-5 rounded-3xl bg-card p-4 shadow-soft transition hover:-translate-y-1">
                   <SmartImg src={typeImages(s)[0]?.url} alt={`${t.name} holidays`} className="h-24 w-24 shrink-0 rounded-2xl" />
@@ -148,7 +143,8 @@ function Home() {
       </section>
 
       <Testimonials />
-      <Faq items={faqs} />
+      <Faq items={homeFaqs} />
+      <SampleReviewCarousel />
 
       <section className="pb-24" aria-labelledby="news-h">
         <div className="container-x">
@@ -164,5 +160,46 @@ function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+const sampleReviews = [
+  { destination: "Maldives", tag: "SAMPLE · COUPLE'S ESCAPE", text: "Example review copy: a consultant helped compare island resorts and made the transfer details clear before the trip.", image: articles.find((item) => item.destinationSlug === "maldives")?.image ?? "", alt: "A bright Indian Ocean island" },
+  { destination: "USA", tag: "SAMPLE · ROAD TRIP", text: "Example review copy: the suggested route left enough time to enjoy each stop instead of spending every day on the road.", image: articles.find((item) => item.destinationSlug === "usa")?.image ?? "", alt: "The Manhattan skyline across the river" },
+  { destination: "Sri Lanka", tag: "SAMPLE · ISLAND JOURNEY", text: "Example review copy: cultural visits, tea country and a few slow beach days came together in one thoughtful plan.", image: articles.find((item) => item.destinationSlug === "sri-lanka")?.image ?? "", alt: "Tea plantations in Sri Lanka" },
+];
+
+function SampleReviewCarousel() {
+  const [index, setIndex] = useState(0);
+  const review = sampleReviews[index];
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % sampleReviews.length), 9000);
+    return () => window.clearInterval(timer);
+  }, []);
+  if (!review) return null;
+  const move = (offset: number) => setIndex((current) => (current + sampleReviews.length + offset) % sampleReviews.length);
+  return (
+    <section className="bg-sand/35 py-20" aria-labelledby="sample-reviews-title">
+      <div className="container-x">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div><p className="eyebrow">Travel stories</p><h2 id="sample-reviews-title" className="mt-2 text-3xl text-primary md:text-4xl">A little inspiration from the road</h2></div>
+          <p className="max-w-sm text-xs text-muted-foreground">Sample review wording for layout only. These are not verified customer reviews.</p>
+        </div>
+        <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
+          <SmartImg src={review.image} alt={review.alt} className="aspect-[4/3] w-full rounded-lg" />
+          <figure key={review.destination} className="animate-fade-up py-4">
+            <p className="eyebrow">{review.tag}</p><Quote className="mt-5 h-7 w-7 text-accent" aria-hidden />
+            <blockquote className="mt-3 max-w-xl font-display text-2xl leading-relaxed text-primary">“{review.text}”</blockquote>
+            <figcaption className="mt-4 text-sm text-muted-foreground">Example trip theme: {review.destination} · Sample content, not a real customer quote</figcaption>
+            <div className="mt-7 flex items-center gap-3">
+              <button onClick={() => move(-1)} aria-label="Previous sample review" className="grid h-10 w-10 place-items-center rounded-full border border-primary/20 text-primary hover:bg-primary hover:text-cream"><ChevronLeft className="h-4 w-4" /></button>
+              <button onClick={() => move(1)} aria-label="Next sample review" className="grid h-10 w-10 place-items-center rounded-full border border-primary/20 text-primary hover:bg-primary hover:text-cream"><ChevronRight className="h-4 w-4" /></button>
+              <span className="ml-2 text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sampleReviews.length).padStart(2, "0")}</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
   );
 }
