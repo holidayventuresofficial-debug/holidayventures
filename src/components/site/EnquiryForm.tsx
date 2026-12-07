@@ -22,7 +22,7 @@ export const enquirySchema = z.object({
   budget: z.string().max(50).optional(),
   departureAirport: z.string().trim().max(100).optional(),
   message: z.string().trim().min(10, "Please tell us a little about the holiday you have in mind").max(2000),
-  privacyConsent: z.boolean().refine(Boolean, "Please agree to the privacy notice"),
+  privacyConsent: z.preprocess((value) => value === true || value === "true", z.boolean().refine(Boolean, "Please agree to the privacy notice")),
   website: z.string().max(0).optional(),
   package: z.string().max(160).optional(),
 }).superRefine((data, ctx) => {
@@ -52,14 +52,14 @@ export function EnquiryForm({ defaultDestination = "", packageTitle }: { default
         const form = e.currentTarget;
         const formData = new FormData(form);
         const data = Object.fromEntries(formData) as Record<string, string>;
-        data.privacyConsent = formData.get("privacyConsent") === "on" ? "true" : "false";
+        data["privacyConsent"] = formData.get("privacyConsent") === "on" ? "true" : "false";
         if (formData.get("website")) return;
         const r = enquirySchema.safeParse(data);
         if (!r.success) {
           const nextErrors: Errors = {};
           for (const issue of r.error.issues) {
             const key = issue.path[0];
-            if (typeof key === "string" && key in enquirySchema.shape) nextErrors[key as keyof Errors] = issue.message;
+            if (typeof key === "string") nextErrors[key as keyof Errors] = issue.message;
           }
           setErrors(nextErrors);
           return;

@@ -1,14 +1,14 @@
 # Holiday Ventures update roadmap
 
-- [ ] Remove home/header trust strips; footer-only ATOL, IATA and Trustpilot slot
-- [ ] Replace logo with the newly uploaded Holiday Ventures mark; retain the existing site colour scheme
-- [ ] Brighten the 3D globe for clear mobile and desktop visibility; link WhatsApp directly to the provided number
-- [ ] Add threaded, browser-local AI holiday assistant on every page
-- [ ] Make card and gallery imagery sharp, immediate, unique and resilient
-- [ ] Add hover/touch 360-degree controls on home and package galleries
-- [ ] Add email-backed contact enquiry form with package prefill and validation
-- [ ] Add ten original country guide articles with SEO, schema and filters
-- [ ] Build ten new UK travel articles and a filterable blog listing from the latest brief
-- [ ] Fold the latest brief's About, legal, contact, safety, footer and package-specific panorama requirements into the site without changing the existing colour scheme or packages
-- [ ] Add marked sample-review slider below the existing home FAQ
-- [ ] Verify rules with focused tests and check desktop/mobile flows and preview build
+- [x] Remove the home trust strip; keep ATOL and IATA information in the footer and omit Trustpilot.
+- [x] Replace the logo with the uploaded Holiday Ventures mark without changing the existing colour scheme.
+- [x] Brighten the globe and point WhatsApp directly to the provided number.
+- [x] Add the threaded, browser-local AI holiday assistant on every page.
+- [x] Retain sharp, unique package photos and responsive image fallbacks.
+- [x] Add hover/touch 360-degree interaction to the available sample panorama.
+- [x] Add a validated, package-prefilled enquiry form that prepares an email draft without claiming it was sent.
+- [x] Publish ten destination guides with individual metadata, article/FAQ schema and region/search filters.
+- [x] Expand contact details, opening hours, map, footer links and the clearly marked sample-review slider.
+- [ ] Email delivery from the form requires a connected sender domain; the form currently prepares an email draft.
+- [ ] Distinct package panoramas and the home panorama switcher need destination-specific 360-degree source images; only the shared sample panorama is available.
+- [ ] Run focused tests and verify desktop/mobile flows and the preview build.

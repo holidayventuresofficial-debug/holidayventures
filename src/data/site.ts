@@ -1,4 +1,4 @@
-// Central business config. Licence numbers and WhatsApp are placeholders the client will supply.
+// Central business config. Licence numbers are still awaiting confirmation.
 export const site = {
   name: "Holiday Ventures",
   domain: "holidayventures.co.uk",

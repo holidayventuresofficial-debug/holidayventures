@@ -23,7 +23,7 @@ export function writeAssistantThreads(threads: AssistantThread[]) {
   if (canStore()) window.localStorage.setItem(KEY, JSON.stringify(threads));
 }
 
-export function createAssistantThread(id = crypto.randomUUID(), title = "New holiday chat"): AssistantThread {
+export function createAssistantThread(id: string = crypto.randomUUID(), title = "New holiday chat"): AssistantThread {
   return { id, title, updatedAt: new Date().toISOString(), messages: [] };
 }
 

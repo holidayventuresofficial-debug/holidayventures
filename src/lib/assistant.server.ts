@@ -29,19 +29,25 @@ function safeErrorMessage(error: unknown) {
 }
 
 function asResponsesInput(messages: z.infer<typeof bodySchema>["messages"]): ResponsesInputItem[] {
-  return messages.flatMap((message) => {
+  const input: ResponsesInputItem[] = [];
+  for (const message of messages) {
     const text = message.parts.filter((part) => part.type === "text").map((part) => part.text ?? "").join("").trim();
-    if (!text) return [];
-    if (message.role === "assistant") {
-      const item: ResponsesInputItem = { role: "assistant", content: [{ type: "output_text", text }] };
-      return [item];
-    }
-    const item: ResponsesInputItem = { role: "user", content: text };
-    return [item];
-  });
+    if (!text) continue;
+    if (message.role === "assistant") input.push({ role: "assistant", content: text });
+    else input.push({ role: "user", content: text });
+  }
+  return input;
 }
 
 export async function handleAssistantChat(request: Request) {
+  const origin = request.headers.get("origin");
+  try {
+    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+      return Response.json({ message: "This assistant request could not be verified." }, { status: 403 });
+    }
+  } catch {
+    return Response.json({ message: "This assistant request could not be verified." }, { status: 403 });
+  }
   let gatewayStream: Awaited<ReturnType<typeof streamResponse>>;
   try {
     const raw = await request.text();
@@ -61,7 +67,7 @@ export async function handleAssistantChat(request: Request) {
     }, { signal: request.signal, runId: crypto.randomUUID() });
   } catch (error) {
     if (error instanceof SyntaxError) return Response.json({ message: "Please send a valid assistant message." }, { status: 400 });
-    if (error instanceof GatewayError) console.error("Holiday assistant request failed", { code: error.code, status: error.httpStatus, runId: error.ids?.run_id });
+    if (error instanceof GatewayError) console.error("Holiday assistant request failed", error.code, error.ids?.runId);
     return Response.json({ message: safeErrorMessage(error) }, { status: error instanceof PaymentRequiredError ? 402 : error instanceof RateLimitError ? 429 : 503 });
   }
 
@@ -73,12 +79,12 @@ export async function handleAssistantChat(request: Request) {
         for await (const event of gatewayStream) {
           if (event.type === "response.output_text.delta" || event.type === "response.refusal.delta") {
             writer.write({ type: "text-delta", id: textId, delta: event.delta });
-          } else if (event.type === "response.failed" || event.type === "response.incomplete") {
+          } else if (event.type === "response.incomplete") {
             writer.write({ type: "error", errorText: "The assistant could not finish this reply. Please try again or contact our travel team." });
           }
         }
       } catch (error) {
-        if (error instanceof GatewayError) console.error("Holiday assistant stream failed", { code: error.code, status: error.httpStatus, runId: gatewayStream.runId });
+        if (error instanceof GatewayError) console.error("Holiday assistant stream failed", error.code, gatewayStream.runId);
         writer.write({ type: "error", errorText: safeErrorMessage(error) });
       } finally {
         writer.write({ type: "text-end", id: textId });

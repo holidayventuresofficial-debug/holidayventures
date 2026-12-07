@@ -1,9 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { DefaultChatTransport } from "ai";
-import type { UIMessage } from "ai";
 import { useChat } from "@ai-sdk/react";
-import { MessageCircle, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -79,7 +78,7 @@ function ChatWindow({ thread }: { thread: AssistantThread }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { messages, sendMessage, status, stop } = useChat({
     id: thread.id,
-    messages: thread.messages as UIMessage[],
+    messages: thread.messages,
     transport: new DefaultChatTransport({ api: "/api/public/chat", body: { conversationId: thread.id } }),
     onError: () => toast.error("The assistant is unavailable. Please try again, enquire online or contact us on WhatsApp."),
     onFinish: () => window.requestAnimationFrame(() => textareaRef.current?.focus()),

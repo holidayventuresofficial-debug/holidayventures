@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/Page";
-import { site } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -22,6 +23,7 @@ function ContactPage() {
           <div className="mt-6 space-y-5">
             <p className="flex gap-3 text-foreground"><Phone className="mt-1 h-5 w-5 shrink-0 text-accent" /><span><a href={`tel:${site.phoneIntl}`} className="font-semibold text-primary hover:text-accent">{site.phone}</a><span className="mt-1 block text-sm text-muted-foreground">Call our UK travel team</span></span></p>
             <p className="flex gap-3 text-foreground"><Mail className="mt-1 h-5 w-5 shrink-0 text-accent" /><span><a href={`mailto:${site.email}`} className="font-semibold text-primary hover:text-accent">{site.email}</a><span className="mt-1 block text-sm text-muted-foreground">Email us with your travel questions</span></span></p>
+            <p className="flex gap-3 text-foreground"><WhatsAppIcon className="mt-1 h-5 w-5 shrink-0 text-accent" /><span><a href={whatsappUrl()} target="_blank" rel="noreferrer" className="font-semibold text-primary hover:text-accent">Chat with us on WhatsApp</a><span className="mt-1 block text-sm text-muted-foreground">Open a direct chat with our travel team</span></span></p>
             <p className="flex gap-3 text-foreground"><MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" /><span><span className="font-semibold text-primary">{address}</span><span className="mt-1 block text-sm text-muted-foreground">Please arrange an office visit in advance.</span><a href={mapUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-accent underline">Open map and directions</a></span></p>
             <div className="flex gap-3"><Clock3 className="mt-1 h-5 w-5 shrink-0 text-accent" /><div><h3 className="font-semibold text-primary">Opening hours</h3><dl className="mt-2 space-y-1 text-sm text-muted-foreground"><div className="flex justify-between gap-6"><dt>Monday–Friday</dt><dd>9:30am–6:00pm</dd></div><div className="flex justify-between gap-6"><dt>Saturday</dt><dd>10:00am–4:00pm</dd></div><div className="flex justify-between gap-6"><dt>Sunday</dt><dd>Closed</dd></div></dl></div></div>
           </div>
