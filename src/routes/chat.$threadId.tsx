@@ -81,18 +81,18 @@ function ChatWindow({ thread }: { thread: AssistantThread }) {
     messages: thread.messages,
     transport: new DefaultChatTransport({ api: "/api/public/chat", body: { conversationId: thread.id } }),
     onError: () => toast.error("The assistant is unavailable. Please try again, enquire online or contact us on WhatsApp."),
-    onFinish: () => window.requestAnimationFrame(() => textareaRef.current?.focus()),
+    onFinish: () => window.requestAnimationFrame(() => textareaRef.current?.focus({ preventScroll: true })),
   });
   const busy = status === "submitted" || status === "streaming";
 
-  useEffect(() => { textareaRef.current?.focus(); }, []);
+  useEffect(() => { textareaRef.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => { saveAssistantMessages(thread.id, messages); }, [thread.id, messages, status]);
-  useEffect(() => { if (!busy) textareaRef.current?.focus(); }, [busy]);
+  useEffect(() => { if (!busy) textareaRef.current?.focus({ preventScroll: true }); }, [busy]);
 
   const submit = ({ text }: { text: string }) => {
     if (!text.trim() || busy) return;
     void sendMessage({ text: text.trim() }).catch(() => undefined);
-    window.requestAnimationFrame(() => textareaRef.current?.focus());
+    window.requestAnimationFrame(() => textareaRef.current?.focus({ preventScroll: true }));
   };
 
   return (

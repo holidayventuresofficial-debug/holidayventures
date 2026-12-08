@@ -37,6 +37,7 @@ export function Footer() {
           <h2 className="font-display text-lg text-cream">Useful links</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link to="/about" className="hover:text-accent">About us</Link></li>
+            <li><Link to="/contact" className="hover:text-accent">Contact us</Link></li>
             <li><Link to="/faqs" className="hover:text-accent">FAQs</Link></li>
             <li><Link to="/enquire" className="hover:text-accent">Enquire now</Link></li>
             {footerTypes.slice(0, 3).map((type) => <li key={type.slug}><Link to="/holiday-types/$slug" params={{ slug: type.slug }} className="hover:text-accent">{type.name} holidays</Link></li>)}

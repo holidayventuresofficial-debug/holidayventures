@@ -193,8 +193,8 @@ function SampleReviewCarousel() {
             <blockquote className="mt-3 max-w-xl font-display text-2xl leading-relaxed text-primary">“{review.text}”</blockquote>
             <figcaption className="mt-4 text-sm text-muted-foreground">Example trip theme: {review.destination} · Sample content, not a real customer quote</figcaption>
             <div className="mt-7 flex items-center gap-3">
-              <button onClick={() => move(-1)} aria-label="Previous sample review" className="grid h-10 w-10 place-items-center rounded-full border border-primary/20 text-primary hover:bg-primary hover:text-cream"><ChevronLeft className="h-4 w-4" /></button>
-              <button onClick={() => move(1)} aria-label="Next sample review" className="grid h-10 w-10 place-items-center rounded-full border border-primary/20 text-primary hover:bg-primary hover:text-cream"><ChevronRight className="h-4 w-4" /></button>
+              <Button type="button" variant="outline" size="icon" onClick={() => move(-1)} aria-label="Previous sample review" className="rounded-full"><ChevronLeft className="h-4 w-4" /></Button>
+              <Button type="button" variant="outline" size="icon" onClick={() => move(1)} aria-label="Next sample review" className="rounded-full"><ChevronRight className="h-4 w-4" /></Button>
               <span className="ml-2 text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sampleReviews.length).padStart(2, "0")}</span>
             </div>
           </figure>

@@ -17,8 +17,8 @@ export interface TravelArticle {
 }
 
 const article = (entry: Omit<TravelArticle, "image"> & { imageKey: string }): TravelArticle => {
-  const image = destImages(entry.imageKey)[0]?.url ?? destImages("maldives")[0]?.url ?? "";
-  const { imageKey: _imageKey, ...rest } = entry;
+  const { imageKey, ...rest } = entry;
+  const image = destImages(imageKey)[0]?.url ?? destImages("maldives")[0]?.url ?? "";
   return { ...rest, image };
 };
 

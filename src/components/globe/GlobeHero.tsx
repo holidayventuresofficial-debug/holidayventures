@@ -28,17 +28,16 @@ export function GlobeHero() {
 
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-hero text-cream" aria-labelledby="hero-h">
-      <div data-globe className="absolute inset-0 -z-10 lg:left-[28%]">
+      <div data-globe className="absolute -right-[36%] top-[10%] -z-10 h-[44%] w-full opacity-60 sm:-right-[20%] sm:top-[6%] sm:h-[58%] sm:w-[92%] md:-right-[18%] md:top-[6%] md:h-[68%] md:w-[90%] md:opacity-90 lg:inset-y-0 lg:left-[28%] lg:right-0 lg:top-0 lg:h-auto lg:w-auto lg:opacity-100">
+        <img src="/textures/earth.jpg" alt="" aria-hidden="true" className="absolute inset-0 m-auto aspect-square w-[74%] rounded-full object-cover shadow-lift" />
         <ClientOnly fallback={null}>
           {mode === "3d" ? (
             <Suspense fallback={null}><GlobeScene onSelect={setSelected} active={selected?.slug ?? null} reducedMotion={reduced} /></Suspense>
-          ) : mode === "static" ? (
-            <div className="flex h-full items-center justify-center"><img src="/textures/earth.jpg" alt="" className="aspect-square w-[70%] rounded-full object-cover shadow-lift" /></div>
           ) : null}
         </ClientOnly>
       </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/70 via-forest-deep/15 to-transparent" />
-      <div className="container-x pointer-events-none flex min-h-[100svh] flex-col justify-center pb-48 pt-36">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/95 via-forest-deep/45 to-transparent md:from-forest-deep/90 md:via-forest-deep/20" />
+      <div className="container-x pointer-events-none flex min-h-[100svh] flex-col justify-center pt-28 md:pt-36 lg:pb-48">
         <div className="max-w-xl animate-fade-up">
           <p className="eyebrow text-glow">UK holiday specialists · ATOL & IATA licensed</p>
           <h1 id="hero-h" className="mt-5 text-5xl leading-[1.05] md:text-7xl">Your World.<br /><em className="text-glow">Beautifully</em> Planned.</h1>
@@ -58,7 +57,7 @@ export function GlobeHero() {
           <Button asChild variant="forest" className="mt-4 w-full"><Link to="/destinations/$slug" params={{ slug: selected.slug }}>View holidays</Link></Button>
         </div>
       )}
-      <div className="absolute inset-x-0 bottom-16 z-10"><div className="container-x"><SearchBar /></div></div>
+      <div className="relative z-10 mt-10 pb-8 lg:absolute lg:inset-x-0 lg:bottom-16 lg:mt-0 lg:pb-0"><div className="container-x"><SearchBar /></div></div>
     </section>
   );
 }

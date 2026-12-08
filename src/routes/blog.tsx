@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,8 +7,13 @@ import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog")({
   head: () => pageMeta({ title: "Travel Guides & Holiday Ideas | Holiday Ventures", description: "Explore expert holiday guides to the Maldives, Thailand, Dubai, Bali, the USA and more. Find destination advice from Holiday Ventures.", path: "/blog" }),
-  component: BlogIndex,
+  component: BlogRoute,
 });
+
+function BlogRoute() {
+  const showingGuide = useRouterState({ select: (state) => state.matches.some((match) => match.routeId === "/blog/$slug") });
+  return showingGuide ? <Outlet /> : <BlogIndex />;
+}
 
 function BlogIndex() {
   const [category, setCategory] = useState("All");

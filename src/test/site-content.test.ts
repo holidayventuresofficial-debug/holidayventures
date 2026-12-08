@@ -36,6 +36,7 @@ describe("Holiday Ventures content and contact rules", () => {
   it("publishes ten distinct destination guides with search-ready metadata", () => {
     expect(articles).toHaveLength(10);
     expect(new Set(articles.map((item) => item.slug)).size).toBe(10);
+    expect(new Set(articles.map((item) => item.metaTitle)).size).toBe(10);
     expect(new Set(articles.map((item) => item.image)).size).toBe(10);
     for (const item of articles) {
       expect(item.metaTitle.length).toBeLessThan(60);

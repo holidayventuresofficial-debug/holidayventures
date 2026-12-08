@@ -33,6 +33,7 @@ function Pin({ d, onSelect, active }: { d: Destination; onSelect: (d: Destinatio
   const pos = useMemo(() => latLngToVec(d.lat, d.lng, R * 1.005), [d]);
   const label = useRef<HTMLDivElement>(null);
   const glow = useRef<THREE.Mesh>(null);
+  const [hovered, setHovered] = useState(false);
   const world = useMemo(() => new THREE.Vector3(), []);
   const camDir = useMemo(() => new THREE.Vector3(), []);
   const { camera } = useThree();
@@ -44,14 +45,14 @@ function Pin({ d, onSelect, active }: { d: Destination; onSelect: (d: Destinatio
     const s = 1 + Math.sin(clock.elapsedTime * 2 + d.lng) * 0.25;
     glow.current.scale.setScalar(active ? 1.8 : s);
     if (label.current) {
-      const o = facing > 0.25 ? Math.min(1, (facing - 0.25) * 3) : 0;
+      const o = facing > 0.25 && (active || hovered) ? Math.min(1, (facing - 0.25) * 3) : 0;
       label.current.style.opacity = String(o);
       label.current.style.pointerEvents = o > 0.3 ? "auto" : "none";
     }
   });
   return (
     <group position={pos}>
-      <mesh ref={glow} onClick={(e) => { e.stopPropagation(); onSelect(d); }}>
+      <mesh ref={glow} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)} onClick={(e) => { e.stopPropagation(); onSelect(d); }}>
         <sphereGeometry args={[0.016, 16, 16]} />
         <meshBasicMaterial color={active ? "#ffb27a" : "#E8541E"} toneMapped={false} />
       </mesh>
