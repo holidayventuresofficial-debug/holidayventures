@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
 import { articles } from "@/data/blog";
 import { enquirySchema } from "@/components/site/EnquiryForm";
 import { whatsappUrl } from "@/data/site";
+import { AtolMark, IataMark, TrustStrip } from "@/components/site/TrustBadges";
 
 const validEnquiry = {
   name: "Alex Traveller",
@@ -42,5 +44,14 @@ describe("Holiday Ventures content and contact rules", () => {
       expect(item.metaTitle.length).toBeLessThan(60);
       expect(item.metaDescription.length).toBeLessThan(160);
     }
+  });
+});
+describe("Licence badge content", () => {
+  it("shows ATOL and IATA marks without any placeholder licence number", () => {
+    const { container } = render(<><AtolMark /><IataMark /><TrustStrip /></>);
+    const text = container.textContent ?? "";
+    expect(text).toContain("ATOL Protected");
+    expect(text).toContain("IATA Accredited");
+    expect(text).not.toContain("TBC");
   });
 });

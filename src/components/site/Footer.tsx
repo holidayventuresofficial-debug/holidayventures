@@ -61,7 +61,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col gap-6 py-7 text-xs md:flex-row md:items-center">
           <div className="flex shrink-0 flex-col gap-4 text-cream"><div className="flex flex-wrap gap-5"><AtolMark /><IataMark /></div></div>
-          <p className="leading-relaxed text-cream/60">Many of the flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. ATOL protection does not apply to all holiday and travel services. Please ask us to confirm the protection applicable to your booking. If you do not receive an ATOL Certificate, the booking will not be ATOL protected; if parts of your trip are not listed on it, those parts are not protected. For more information visit www.caa.co.uk. ATOL number: {site.atolNumber}.</p>
+          <p className="leading-relaxed text-cream/60">Many of the flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. ATOL protection does not apply to all holiday and travel services. Please ask us to confirm the protection applicable to your booking. If you do not receive an ATOL Certificate, the booking will not be ATOL protected; if parts of your trip are not listed on it, those parts are not protected. For more information visit www.caa.co.uk.</p>
         </div>
         <p className="container-x pb-7 text-xs text-cream/50">© {new Date().getFullYear()} {site.name} · {site.domain}</p>
       </div>

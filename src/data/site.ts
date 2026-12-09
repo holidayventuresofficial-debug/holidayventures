@@ -1,4 +1,4 @@
-// Central business config. Licence numbers are still awaiting confirmation.
+// Central business config. Licence numbers are supplied on request until official details are confirmed.
 export const site = {
   name: "Holiday Ventures",
   domain: "holidayventures.co.uk",
@@ -9,8 +9,6 @@ export const site = {
   whatsapp: "442036279555",
   address: { line1: "Office 2, 58 Coldharbour Lane", town: "Hayes", region: "England", postcode: "UB3 3ES", country: "GB" },
   visitNote: "Mon–Fri 9:30am–6:00pm · Sat 10:00am–4:00pm · Sun closed",
-  atolNumber: "[ATOL number TBC]",
-  iataNumber: "[IATA number TBC]",
   social: { facebook: "#", instagram: "#", youtube: "#", tiktok: "#" },
 };
 export const whatsappUrl = (text = "Hi Holiday Ventures, I'd like help planning a holiday.") =>
