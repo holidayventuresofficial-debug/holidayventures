@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Quote, Hotel, UtensilsCrossed, Sparkles, Heart, UserRound, BadgePoundSterling, Route as RouteIcon, Facebook, Instagram, Youtube } from "lucide-react";
 import { toast } from "sonner";
-import { GlobeHero } from "@/components/globe/GlobeHero";
+import { HolidayVideoHero } from "@/components/site/HolidayVideoHero";
 import { PackageCard, DestinationCard, SmartImg } from "@/components/site/Cards";
 import { Reveal } from "@/components/site/Reveal";
 import { Testimonials } from "@/components/site/Testimonials";
@@ -46,7 +46,7 @@ function Home() {
 
   return (
     <>
-      <GlobeHero />
+      <HolidayVideoHero />
 
       <section className="py-24" aria-labelledby="pkg-h">
         <div className="container-x">

@@ -11,4 +11,5 @@
 - [x] Expand contact details, opening hours, map, footer links and the clearly marked sample-review slider.
 - [ ] Email delivery from the form requires a connected sender domain; the form currently prepares an email draft.
 - [ ] Distinct package panoramas and the home panorama switcher need destination-specific 360-degree source images; only the shared sample panorama is available.
+- [x] Replace the homepage globe with three high-quality free-stock holiday videos and accessible playback controls.
 - [ ] Run focused tests and verify desktop/mobile flows and the preview build.
