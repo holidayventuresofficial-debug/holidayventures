@@ -1,6 +1,6 @@
 # Holiday Ventures update roadmap
 
-- [x] Remove the home trust strip; keep ATOL and IATA information in the footer and omit Trustpilot.
+- [x] Remove the home trust strip; keep ATOL and IATA information in the footer.
 - [x] Replace the logo with the uploaded Holiday Ventures mark without changing the existing colour scheme.
 - [x] Brighten the globe and point WhatsApp directly to the provided number.
 - [x] Add the threaded, browser-local AI holiday assistant on every page.
@@ -13,3 +13,7 @@
 - [ ] Distinct package panoramas and the home panorama switcher need destination-specific 360-degree source images; only the shared sample panorama is available.
 - [x] Replace the homepage globe with three high-quality free-stock holiday videos and accessible playback controls.
 - [ ] Run focused tests and verify desktop/mobile flows and the preview build.
+
+- [ ] Add the Trustpilot review link; official logo awaits confirmation of an eligible plan.
+- [ ] Remove header shadows, lighten video overlays and change header content colours.
+- [ ] Verify automatic video playback and sliding on desktop and mobile.
