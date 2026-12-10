@@ -17,3 +17,8 @@
 - [x] Add the Trustpilot review link without a logo, because the confirmed free plan prohibits logo use.
 - [x] Remove header shadows, lighten video overlays and change header content colours.
 - [x] Verify automatic video playback and sliding on desktop and mobile.
+
+- [ ] Write About Us and general FAQs using verified travel-business facts.
+- [ ] Write Privacy Policy, Terms & Conditions, Disclaimer and Online Safety Notice.
+- [ ] Attach the supplied Instagram, YouTube and Facebook profiles.
+- [ ] Verify all six pages, metadata and social links on desktop/mobile.
