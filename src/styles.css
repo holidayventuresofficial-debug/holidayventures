@@ -39,6 +39,7 @@
   --color-glow: var(--glow);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-hero-foreground: var(--hero-foreground);
 }
 
 :root {
@@ -50,6 +51,7 @@
   --glow: oklch(0.86 0.12 75);
   --whatsapp: oklch(0.72 0.19 145);
   --whatsapp-foreground: oklch(0.99 0 0);
+  --hero-foreground: oklch(1 0 0);
   --background: var(--cream);
   --foreground: oklch(0.25 0.035 172);
   --card: oklch(1 0 0);

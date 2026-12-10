@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { articles } from "@/data/blog";
 import { enquirySchema } from "@/components/site/EnquiryForm";
-import { whatsappUrl } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 import { AtolMark, IataMark, TrustStrip } from "@/components/site/TrustBadges";
 
 const validEnquiry = {
@@ -25,6 +25,9 @@ const validEnquiry = {
 };
 
 describe("Holiday Ventures content and contact rules", () => {
+  it("links to the company's exact Trustpilot review profile", () => {
+    expect(site.trustpilotUrl).toBe("https://www.trustpilot.com/review/holidayventures.co.uk");
+  });
   it("rejects an enquiry with a return date before departure", () => {
     const result = enquirySchema.safeParse({ ...validEnquiry, returnDate: "2027-07-11" });
     expect(result.success).toBe(false);

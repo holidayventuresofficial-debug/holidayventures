@@ -23,6 +23,7 @@ export function Footer() {
               return <a key={label as string} href={href as string} aria-label={label as string} className="grid h-9 w-9 place-items-center rounded-full border border-cream/20 hover:border-accent hover:text-accent"><SocialIcon className="h-4 w-4" /></a>;
             })}
           </div>
+          <a href={site.trustpilotUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm text-cream underline underline-offset-4 hover:text-glow">Read our reviews on Trustpilot ↗</a>
         </div>
         <nav aria-label="Explore holidays">
           <h2 className="font-display text-lg text-cream">Explore</h2>

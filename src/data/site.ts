@@ -7,6 +7,7 @@ export const site = {
   phone: "0203 627 9555",
   phoneIntl: "+442036279555",
   whatsapp: "442036279555",
+  trustpilotUrl: "https://www.trustpilot.com/review/holidayventures.co.uk",
   address: { line1: "Office 2, 58 Coldharbour Lane", town: "Hayes", region: "England", postcode: "UB3 3ES", country: "GB" },
   visitNote: "Mon–Fri 9:30am–6:00pm · Sat 10:00am–4:00pm · Sun closed",
   social: { facebook: "#", instagram: "#", youtube: "#", tiktok: "#" },

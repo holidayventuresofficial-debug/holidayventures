@@ -52,7 +52,7 @@ export function HolidayVideoHero() {
     videos.current.forEach((video, index) => {
       if (!video) return;
       if (index === active && !paused && !reducedMotion) {
-        void video.play().catch(() => setPaused(true));
+        void video.play().catch(() => { /* Keep the slider moving if a browser blocks playback. */ });
       } else {
         video.pause();
       }
@@ -72,7 +72,7 @@ export function HolidayVideoHero() {
   };
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-hero text-cream" aria-labelledby="hero-h">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-hero text-hero-foreground" aria-labelledby="hero-h">
       <div className="absolute inset-0 -z-20 bg-hero" aria-hidden="true">
         {clips.map((clip, index) => (
           <video
@@ -82,6 +82,7 @@ export function HolidayVideoHero() {
             src={clip.video}
             poster={clip.poster}
             muted
+            autoPlay={index === active && !paused && !reducedMotion}
             loop
             playsInline
             preload={index === 0 ? "auto" : "metadata"}
@@ -89,14 +90,13 @@ export function HolidayVideoHero() {
           />
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/95 via-forest-deep/65 to-forest-deep/15" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep/75 via-transparent to-forest-deep/35" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/55 via-forest-deep/15 to-transparent" />
 
       <div className="container-x flex flex-1 flex-col justify-center pb-10 pt-32 md:pt-36 lg:min-h-[100svh] lg:flex-none lg:pb-56">
         <div className="max-w-xl animate-fade-up">
-          <p className="eyebrow text-glow">UK holiday specialists · ATOL & IATA licensed</p>
-          <h1 id="hero-h" className="mt-5 text-5xl leading-[1.05] md:text-7xl">Your World.<br /><em className="text-glow">Beautifully</em> Planned.</h1>
-          <p className="mt-6 max-w-md text-lg text-cream/90">Tailor-made holidays from the UK to 36 destinations, with flights, hotels and transfers arranged by one team. Find a little inspiration, then let us plan the rest.</p>
+          <p className="eyebrow text-hero-foreground">UK holiday specialists · ATOL & IATA licensed</p>
+          <h1 id="hero-h" className="mt-5 text-5xl leading-[1.05] md:text-7xl">Your World.<br /><em>Beautifully</em> Planned.</h1>
+          <p className="mt-6 max-w-md text-lg text-hero-foreground">Tailor-made holidays from the UK to 36 destinations, with flights, hotels and transfers arranged by one team. Find a little inspiration, then let us plan the rest.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="cta" size="xl"><Link to="/special-offers">Explore Holidays</Link></Button>
             <Button asChild variant="ghostLight" size="xl"><Link to="/enquire">Enquire Now</Link></Button>
@@ -105,8 +105,8 @@ export function HolidayVideoHero() {
 
         <div className="mt-9 flex max-w-xl flex-wrap items-center gap-3" aria-label="Holiday video controls">
           <div className="flex items-center gap-1 rounded-full border border-cream/25 bg-forest-deep/55 p-1 backdrop-blur-md">
-            <button type="button" onClick={() => move(-1)} className="grid h-9 w-9 place-items-center rounded-full text-cream transition-colors hover:bg-cream/15" aria-label="Previous holiday video"><ChevronLeft className="h-4 w-4" /></button>
-            <button
+            <Button variant="ghost" size="icon" type="button" onClick={() => move(-1)} className="rounded-full text-cream hover:bg-cream/15" aria-label="Previous holiday video" title="Previous holiday video"><ChevronLeft className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon"
               type="button"
               onClick={() => {
                 if (reducedMotion) {
@@ -118,14 +118,15 @@ export function HolidayVideoHero() {
               }}
               className="grid h-9 w-9 place-items-center rounded-full text-cream transition-colors hover:bg-cream/15 disabled:opacity-60"
               aria-label={reducedMotion ? "Play holiday video" : paused ? "Play holiday videos" : "Pause holiday videos"}
+              title={paused || reducedMotion ? "Play holiday videos" : "Pause holiday videos"}
             >
               {paused || reducedMotion ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-            </button>
-            <button type="button" onClick={() => move(1)} className="grid h-9 w-9 place-items-center rounded-full text-cream transition-colors hover:bg-cream/15" aria-label="Next holiday video"><ChevronRight className="h-4 w-4" /></button>
+            </Button>
+            <Button variant="ghost" size="icon" type="button" onClick={() => move(1)} className="rounded-full text-cream hover:bg-cream/15" aria-label="Next holiday video" title="Next holiday video"><ChevronRight className="h-4 w-4" /></Button>
           </div>
           <div className="flex flex-wrap gap-2">
             {clips.map((clip, index) => (
-              <button
+              <Button variant="ghost"
                 key={clip.name}
                 type="button"
                 onClick={() => setActive(index)}
@@ -135,7 +136,7 @@ export function HolidayVideoHero() {
                 className={`rounded-full border px-3 py-2 text-xs font-semibold backdrop-blur-md transition-colors ${index === active ? "border-glow bg-cream text-primary" : "border-cream/25 bg-forest-deep/45 text-cream hover:bg-cream/15"}`}
               >
                 {clip.name}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

@@ -14,6 +14,6 @@
 - [x] Replace the homepage globe with three high-quality free-stock holiday videos and accessible playback controls.
 - [ ] Run focused tests and verify desktop/mobile flows and the preview build.
 
-- [ ] Add the Trustpilot review link; official logo awaits confirmation of an eligible plan.
-- [ ] Remove header shadows, lighten video overlays and change header content colours.
-- [ ] Verify automatic video playback and sliding on desktop and mobile.
+- [x] Add the Trustpilot review link without a logo, because the confirmed free plan prohibits logo use.
+- [x] Remove header shadows, lighten video overlays and change header content colours.
+- [x] Verify automatic video playback and sliding on desktop and mobile.

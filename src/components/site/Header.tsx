@@ -15,7 +15,7 @@ export function Header() {
   const [open, setOpen] = useState<MenuName>(null);
   const [mobile, setMobile] = useState(false);
   const solid = scrolled || Boolean(open);
-  const light = !solid;
+  const light = false;
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -26,7 +26,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)}>
-      <div className={`transition-all duration-700 ${solid ? "bg-cream/95 shadow-soft backdrop-blur-xl" : "bg-transparent"}`}>
+      <div className={`transition-colors duration-700 ${solid ? "bg-cream/95" : "bg-cream/90"}`}>
         <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
           <Link to="/" onClick={close} aria-label="Holiday Ventures home"><Logo light={light} /></Link>
           <nav aria-label="Main" className={`hidden items-center gap-1 lg:flex ${light ? "text-cream" : "text-primary"}`}>
@@ -38,8 +38,8 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <a href={`tel:${site.phoneIntl}`} className={`hidden text-sm font-semibold xl:block ${light ? "text-cream" : "text-primary"}`}>{site.phone}</a>
-            <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-soft transition hover:scale-105"><WhatsAppIcon /></a>
-            <Button asChild variant="cta" className="hidden h-10 px-5 sm:inline-flex"><Link to="/enquire">Enquire Now</Link></Button>
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground transition hover:scale-105"><WhatsAppIcon /></a>
+            <Button asChild variant="forest" className="hidden h-10 bg-accent px-5 text-accent-foreground hover:bg-accent sm:inline-flex"><Link to="/enquire">Enquire Now</Link></Button>
             <button onClick={() => setMobile(true)} className={`grid h-10 w-10 place-items-center lg:hidden ${light ? "text-cream" : "text-primary"}`} aria-label="Open menu"><Menu /></button>
           </div>
         </div>
