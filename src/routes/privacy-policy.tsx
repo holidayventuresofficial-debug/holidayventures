@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, CtaBand } from "@/components/site/Page";
-import { pageMeta } from "@/lib/seo";
+import { CompanyPage } from "@/components/site/CompanyPage";
+import { privacyContent } from "@/data/company-pages";
+import { breadcrumbLd, ldScript, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => pageMeta({ title: 'Privacy Policy | Holiday Ventures', description: 'How Holiday Ventures collects, uses and protects your personal data.', path: "/privacy-policy" }),
-  component: () => (
-    <>
-      <PageHero crumbs={[{ name: "Home", path: "/" }, { name: 'Privacy policy', path: "/privacy-policy" }]} title={'Privacy policy'} intro={'[Privacy policy text TBC by the client.]'} />
-      <CtaBand />
-    </>
-  ),
+  head: () => ({
+    ...pageMeta({ title: privacyContent.metaTitle, description: privacyContent.description, path: privacyContent.path }),
+    scripts: [ldScript(breadcrumbLd([{ name: "Home", path: "/" }, { name: privacyContent.title, path: privacyContent.path }]))],
+  }),
+  component: () => <CompanyPage content={privacyContent} />,
 });

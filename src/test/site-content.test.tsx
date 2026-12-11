@@ -25,6 +25,15 @@ const validEnquiry = {
 };
 
 describe("Holiday Ventures content and contact rules", () => {
+  it("uses the supplied official Instagram profile", () => {
+    expect(site.social.instagram).toBe("https://www.instagram.com/holidayventures_uk/");
+  });
+  it("uses the supplied official YouTube profile", () => {
+    expect(site.social.youtube).toBe("https://www.youtube.com/@HolidayVentures-uk");
+  });
+  it("uses the supplied official Facebook profile", () => {
+    expect(site.social.facebook).toBe("https://www.facebook.com/holidayventuresofficial");
+  });
   it("links to the company's exact Trustpilot review profile", () => {
     expect(site.trustpilotUrl).toBe("https://www.trustpilot.com/review/holidayventures.co.uk");
   });

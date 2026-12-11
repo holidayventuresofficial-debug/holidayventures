@@ -42,6 +42,7 @@ export const orgLd = () => ({
   url: site.url,
   email: site.email,
   telephone: site.phoneIntl,
+  sameAs: [site.social.instagram, site.social.youtube, site.social.facebook],
   address: { "@type": "PostalAddress", streetAddress: site.address.line1, addressLocality: site.address.town, addressRegion: site.address.region, postalCode: site.address.postcode, addressCountry: site.address.country },
   areaServed: "GB",
   priceRange: "££–££££",

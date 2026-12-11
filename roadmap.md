@@ -18,7 +18,9 @@
 - [x] Remove header shadows, lighten video overlays and change header content colours.
 - [x] Verify automatic video playback and sliding on desktop and mobile.
 
-- [ ] Write About Us and general FAQs using verified travel-business facts.
-- [ ] Write Privacy Policy, Terms & Conditions, Disclaimer and Online Safety Notice.
-- [ ] Attach the supplied Instagram, YouTube and Facebook profiles.
-- [ ] Verify all six pages, metadata and social links on desktop/mobile.
+- [x] Write About Us and general FAQs using verified travel-business facts.
+- [x] Write Privacy Policy, Disclaimer and Online Safety Notice; show an honest request-for-approved-terms page.
+- [x] Attach the supplied Instagram, YouTube and Facebook profiles.
+- [x] Verify all six pages, metadata and social links on desktop/mobile.
+
+- [ ] Replace interim Terms & Conditions with the approved document; waiting for the user to upload or paste it.

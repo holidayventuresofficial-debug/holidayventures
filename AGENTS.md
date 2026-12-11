@@ -35,3 +35,4 @@ use the editor.
 - Keep chat history in browser localStorage by thread ID and route, because visitors requested separate restorable threads without accounts.
 - Keep public travel guide content in typed, source-controlled data modules and render each guide from a dedicated route so its SEO metadata and schema remain unique.
 - Keep external review-profile links in the central site config so shared footers use the same verified destination.
+- Keep company and legal editorial content in typed source-controlled data rendered by the shared CompanyPage, so headings and in-page navigation stay consistent.
